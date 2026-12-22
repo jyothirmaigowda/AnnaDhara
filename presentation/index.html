@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnnaDhara — Presentation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --coral: #ef4f5f;
+            --coral-dark: #dc2626;
+            --coral-soft: #fff1f2;
+            --coral-border: #fecdd3;
+            --green: #0b5d48;
+            --green-bright: #16a34a;
+            --green-soft: #ecfdf5;
+            --gold: #eab308;
+            --ink: #0f172a;
+            --slate: #334155;
+            --muted: #475569;
+            --line: #cbd5e1;
+            --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-editorial: "Fraunces", Georgia, serif;
+        }
+
+        * { box-sizing: border-box; }
+        html, body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            overflow: hidden;
+            font-family: var(--font-display);
+            font-size: 18px;
+            color: var(--ink);
+            background: #0a0c0b;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Top Progress Bar */
+        .progress-track {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.16);
+        }
+        .progress-fill {
+            height: 100%;
+            width: 7%;
+            background: linear-gradient(90deg, #ef4f5f, #eab308, #16a34a);
+            transition: width .45s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        /* Snap-Scroll Presentation Container */
+        .deck {
+            height: 100vh;
+            width: 100vw;
+            overflow-y: auto;
+            overflow-x: hidden;
+            scroll-snap-type: y mandatory;
+            scroll-behavior: smooth;
+        }
+        .deck::-webkit-scrollbar { width: 0; height: 0; }
+
+        .slide {
+            position: relative;
+            height: 100vh;
+            min-height: 700px;
+            width: 100vw;
+            scroll-snap-align: start;
+            scroll-snap-stop: always;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: clamp(20px, 3.5vh, 46px) clamp(24px, 4.5vw, 64px) clamp(24px, 4vh, 46px);
+            overflow: hidden;
+        }
+
+        .slide-inner {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+
+        /* Ambient Animated Background Orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(70px);
+            opacity: 0.35;
+            pointer-events: none;
+            z-index: 0;
+            animation: orbFloat 11s ease-in-out infinite alternate;
+        }
+        .orb-a { width: 380px; height: 380px; top: -90px; right: -80px; background: rgba(239, 79, 95, 0.24); }
+        .orb-b { width: 340px; height: 340px; bottom: -80px; left: -80px; background: rgba(22, 163, 74, 0.20); animation-delay: -4s; }
+        @keyframes orbFloat {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(-28px, 22px, 0) scale(1.12); }
+        }
+
+        /* Slide Themes */
+        .theme-hero { background: #0a0c0b; color: #ffffff; }
+        .theme-light { background: linear-gradient(180deg, #ffffff 0%, #fff7f7 100%); color: var(--ink); }
+        .theme-blush { background: linear-gradient(180deg, #fff1f2 0%, #ffffff 100%); color: var(--ink); }
+        .theme-dark-gold {
+            background: radial-gradient(circle at 20% 20%, rgba(234, 179, 8, 0.16), transparent 48%), #070809;
+            color: #ffffff;
+        }
+        .theme-emerald {
+            background: linear-gradient(135deg, #053629 0%, #0b5d48 55%, #062a20 100%);
+            color: #ffffff;
+        }
+
+        /* Bouncy Pop-In Animations Triggered on Snap */
+        [data-anim] {
+            opacity: 0;
+            transform: translateY(34px) scale(0.94);
+            transition:
+                opacity 0.65s cubic-bezier(.34, 1.56, .64, 1),
+                transform 0.7s cubic-bezier(.34, 1.56, .64, 1);
+            transition-delay: calc(var(--d, 0) * 95ms);
+        }
+        [data-anim="left"] { transform: translateX(-46px) scale(0.96); }
+        [data-anim="right"] { transform: translateX(46px) scale(0.96); }
+        [data-anim="pop"] { transform: scale(0.82) translateY(24px); }
+        [data-anim="zoom"] { transform: scale(0.88); }
+
+        .slide.in-view [data-anim] {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        /* Large Projector-Grade Typography */
+        .kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 16px;
+            border-radius: 999px;
+            background: var(--coral-soft);
+            border: 1.5px solid var(--coral-border);
+            color: #be123c;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .theme-hero .kicker,
+        .theme-dark-gold .kicker,
+        .theme-emerald .kicker {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.28);
+            color: #fde68a;
+            backdrop-filter: blur(8px);
+        }
+
+        .slide-title {
+            margin: 12px 0 8px;
+            font-family: var(--font-editorial);
+            font-size: clamp(36px, 4.1vw, 54px);
+            font-weight: 700;
+            line-height: 1.08;
+            letter-spacing: -0.025em;
+        }
+        .slide-lead {
+            margin: 0;
+            max-width: 920px;
+            font-size: clamp(18px, 1.55vw, 22px);
+            font-weight: 500;
+            line-height: 1.48;
+            color: var(--slate);
+        }
+        .theme-hero .slide-lead,
+        .theme-dark-gold .slide-lead,
+        .theme-emerald .slide-lead {
+            color: rgba(255, 255, 255, 0.88);
+        }
+        .accent-red { color: var(--coral); }
+        .accent-green { color: var(--green); }
+        .accent-gold {
+            background: linear-gradient(135deg, #fef08a 0%, #eab308 55%, #ca8a04 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Slide 1: Cover */
+        .hero-bg {
+            position: absolute;
+            inset: -4%;
+            background-image: url('assets/hero-hunger.jpg');
+            background-size: cover;
+            background-position: center 25%;
+            animation: slowPan 18s ease-in-out infinite alternate;
+            z-index: 0;
+        }
+        .hero-scrim {
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(10, 12, 11, 0.38) 0%, rgba(10, 12, 11, 0.84) 78%),
+                linear-gradient(180deg, rgba(10, 12, 11, 0.56) 0%, rgba(10, 12, 11, 0.90) 100%);
+            z-index: 1;
+        }
+        @keyframes slowPan {
+            from { transform: scale(1.02) translate3d(0, 0, 0); }
+            to { transform: scale(1.11) translate3d(-1.5%, -1%, 0); }
+        }
+        .cover-center {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .brand-lockup {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 14px;
+            margin: 14px 0 8px;
+        }
+        .brand-lockup .en {
+            font-family: var(--font-editorial);
+            font-size: clamp(44px, 5.4vw, 66px);
+            font-weight: 700;
+            letter-spacing: -0.03em;
+        }
+        .brand-lockup .hi {
+            font-size: 24px;
+            font-weight: 800;
+            color: #b8f36b;
+        }
+        .cover-h1 {
+            margin: 6px 0 14px;
+            font-family: var(--font-editorial);
+            font-size: clamp(44px, 5.8vw, 72px);
+            line-height: 1.05;
+            letter-spacing: -0.03em;
+            text-shadow: 0 12px 38px rgba(0, 0, 0, 0.55);
+        }
+        .cover-pills {
+            margin-top: 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+        .cover-pill {
+            padding: 11px 20px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.13);
+            border: 1.5px solid rgba(255, 255, 255, 0.28);
+            backdrop-filter: blur(10px);
+            font-size: 16px;
+            font-weight: 700;
+        }
+        .cover-cta {
+            margin-top: 28px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 32px;
+            border-radius: 999px;
+            border: none;
+            background: var(--coral);
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 800;
+            cursor: pointer;
+            box-shadow: 0 14px 36px rgba(239, 79, 95, 0.45);
+            transition: transform .2s ease, background .2s ease;
+            animation: pulseGlow 2.4s ease-in-out infinite;
+        }
+        .cover-cta:hover { transform: translateY(-2px) scale(1.02); background: var(--coral-dark); }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 12px 30px rgba(239, 79, 95, 0.40); }
+            50% { box-shadow: 0 18px 44px rgba(239, 79, 95, 0.65); }
+        }
+
+        /* Grids & Cards */
+        .grid-2 {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+            align-items: center;
+        }
+        .grid-3 {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+        .grid-4 {
+            margin-top: 20px;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+        }
+
+        .a-card {
+            position: relative;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 24px;
+            padding: 24px;
+            box-shadow: 0 16px 38px rgba(15, 23, 42, 0.07);
+            overflow: hidden;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+        .a-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 22px 48px rgba(15, 23, 42, 0.11);
+        }
+        .a-card.blush {
+            background: linear-gradient(145deg, #ffffff, #fff2f4);
+            border-color: var(--coral-border);
+        }
+        .a-card.mint {
+            background: linear-gradient(145deg, #ffffff, #ecfdf5);
+            border-color: #86efac;
+        }
+        .a-card.dark-glass {
+            background: rgba(255, 255, 255, 0.07);
+            border: 1.5px solid rgba(255, 255, 255, 0.18);
+            color: #ffffff;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.30);
+        }
+
+        /* Subtle shimmer sweep on highlighted cards */
+        .a-card.blush::after,
+        .a-card.mint::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 70%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+            transform: skewX(-20deg);
+            pointer-events: none;
+        }
+        .slide.in-view .a-card.blush::after,
+        .slide.in-view .a-card.mint::after {
+            animation: cardSweep 1.3s ease 0.4s 1;
+        }
+        @keyframes cardSweep {
+            from { left: -120%; }
+            to { left: 150%; }
+        }
+
+        .stat-big {
+            font-family: var(--font-display);
+            font-size: clamp(38px, 4vw, 54px);
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            line-height: 1.05;
+            color: var(--coral);
+        }
+        .stat-big.green { color: var(--green); }
+        .stat-big.gold { color: #fde047; }
+
+        .a-card h3 {
+            margin: 10px 0 7px;
+            font-size: clamp(20px, 1.7vw, 24px);
+            font-weight: 800;
+            line-height: 1.2;
+        }
+        .a-card p {
+            margin: 0;
+            font-size: clamp(16.5px, 1.3vw, 19px);
+            line-height: 1.48;
+            color: var(--slate);
+        }
+        .dark-glass p { color: rgba(255, 255, 255, 0.85); }
+
+        .icon-circle {
+            width: 52px;
+            height: 52px;
+            border-radius: 15px;
+            background: var(--coral-soft);
+            color: var(--coral);
+            display: grid;
+            place-items: center;
+            font-size: 23px;
+            font-weight: 800;
+            flex-shrink: 0;
+        }
+        .icon-circle.green { background: var(--green-soft); color: var(--green); }
+        .icon-circle.gold { background: rgba(234, 179, 8, 0.20); color: #fde047; }
+
+        /* Browser Mockup Frame */
+        .browser-frame {
+            background: #ffffff;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 24px 56px rgba(15, 23, 42, 0.16);
+        }
+        .browser-bar {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 16px;
+            background: #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .dot-r, .dot-y, .dot-g { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+        .dot-r { background: #ef4444; }
+        .dot-y { background: #f59e0b; }
+        .dot-g { background: #22c55e; }
+        .browser-url {
+            margin-left: 8px;
+            padding: 3px 12px;
+            border-radius: 999px;
+            background: #ffffff;
+            border: 1px solid #e2e8f0;
+            font-size: 14px;
+            font-weight: 700;
+            color: #334155;
+        }
+        .browser-frame img {
+            width: 100%;
+            max-height: 390px;
+            object-fit: cover;
+            object-position: top center;
+            display: block;
+        }
+        .browser-frame.tall img { max-height: 430px; }
+
+        .callout-list { display: grid; gap: 13px; }
+        .callout-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px 18px;
+            border-radius: 18px;
+            background: #ffffff;
+            border: 1.5px solid #e2e8f0;
+            box-shadow: 0 10px 24px rgba(15, 23, 42, 0.05);
+        }
+        .callout-item strong { display: block; font-size: 19px; color: var(--ink); line-height: 1.25; }
+        .callout-item small { display: block; margin-top: 4px; font-size: 16.5px; color: var(--slate); line-height: 1.45; }
+
+        /* Architecture Flow */
+        .arch-flow {
+            margin-top: 22px;
+            display: grid;
+            grid-template-columns: 1fr auto 1fr auto 1fr;
+            gap: 14px;
+            align-items: stretch;
+        }
+        .arch-arrow {
+            display: grid;
+            place-items: center;
+            font-size: 30px;
+            font-weight: 800;
+            color: #fde047;
+            animation: pulseArrow 1.5s ease-in-out infinite;
+        }
+        @keyframes pulseArrow {
+            0%, 100% { transform: translateX(0) scale(1); opacity: 0.72; }
+            50% { transform: translateX(6px) scale(1.12); opacity: 1; }
+        }
+        .tech-tags { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+        .tech-tag {
+            padding: 6px 13px;
+            border-radius: 999px;
+            background: rgba(234, 179, 8, 0.16);
+            border: 1px solid rgba(234, 179, 8, 0.42);
+            color: #fef08a;
+            font-size: 14.5px;
+            font-weight: 700;
+        }
+
+        /* Tables */
+        .clean-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 16.5px;
+        }
+        .clean-table th, .clean-table td {
+            padding: 11px 13px;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        .clean-table th {
+            font-size: 14px;
+            font-weight: 800;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .pill-badge {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+        .pill-crit { background: #fee2e2; color: #b91c1c; }
+        .pill-high { background: #fef3c7; color: #b45309; }
+        .pill-std { background: #dcfce7; color: #15803d; }
+
+        /* Interactive Simulator */
+        .sim-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+        .sim-btn {
+            padding: 9px 16px;
+            border-radius: 999px;
+            border: 1.5px solid var(--line);
+            background: #f8fafc;
+            color: var(--slate);
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all .15s ease;
+        }
+        .sim-btn.active { background: var(--coral); border-color: var(--coral); color: #ffffff; }
+        .sim-bars { display: grid; gap: 10px; }
+        .sim-row { padding: 11px 14px; border-radius: 14px; background: #f8fafc; border: 1.5px solid #e2e8f0; }
+        .sim-row.best { background: #ecfdf5; border-color: #86efac; }
+        .sim-row-head { display: flex; justify-content: space-between; font-size: 15.5px; font-weight: 700; margin-bottom: 6px; gap: 8px; }
+        .sim-track { height: 9px; border-radius: 999px; background: #e2e8f0; overflow: hidden; }
+        .sim-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #0b5d48, #16a34a);
+            transition: width .45s cubic-bezier(.22, 1, .36, 1);
+        }
+
+        /* Profit Bar Chart */
+        .profit-bars {
+            margin-top: 14px;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            align-items: end;
+            height: 190px;
+            padding-top: 24px;
+            border-bottom: 2px solid #cbd5e1;
+        }
+        .yr-col {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 6px;
+        }
+        .bar-pair {
+            width: 100%;
+            height: 140px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 10px;
+        }
+        .pbar {
+            width: 40px;
+            border-radius: 9px 9px 0 0;
+            position: relative;
+            transform-origin: bottom;
+            transform: scaleY(0);
+            transition: transform 0.85s cubic-bezier(.34, 1.4, .64, 1);
+        }
+        .slide.in-view .pbar { transform: scaleY(1); }
+        .pbar.rev { background: linear-gradient(180deg, #ef4f5f, #be123c); }
+        .pbar.net { background: linear-gradient(180deg, #22c55e, #0b5d48); transition-delay: .18s; }
+        .pbar span {
+            position: absolute;
+            top: -24px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 14.5px;
+            font-weight: 800;
+            color: var(--ink);
+            white-space: nowrap;
+        }
+        .yr-label { font-size: 15px; font-weight: 800; color: var(--slate); padding-bottom: 4px; }
+
+        .chk-y { color: #15803d; font-weight: 800; }
+        .chk-n { color: #dc2626; font-weight: 700; }
+        .chk-m { color: #d97706; font-weight: 700; }
+
+        .state-chain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+        .state-node { padding: 6px 13px; border-radius: 999px; font-size: 14.5px; font-weight: 800; }
+
+        /* Snap Mic Feedback Toast */
+        .snap-flash {
+            position: fixed;
+            top: 18px;
+            left: 22px;
+            z-index: 950;
+            padding: 10px 18px;
+            border-radius: 999px;
+            background: #0b5d48;
+            border: 1.5px solid #86efac;
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 800;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            opacity: 0;
+            transform: translateY(-10px) scale(0.92);
+            pointer-events: none;
+            transition: opacity .22s ease, transform .22s ease;
+        }
+        .snap-flash.show {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+
+        /* Floating Presentation Dock */
+        .presenter-dock {
+            position: fixed;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.92);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(14px);
+            color: #ffffff;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.34);
+        }
+        .dock-btn {
+            min-height: 36px;
+            padding: 0 14px;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            background: rgba(255, 255, 255, 0.09);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background .15s ease, border-color .15s ease;
+            white-space: nowrap;
+        }
+        .dock-btn:hover { background: rgba(255, 255, 255, 0.22); }
+        .dock-btn.primary { background: var(--coral); border-color: var(--coral); }
+        .dock-btn.primary:hover { background: var(--coral-dark); }
+        .dock-btn.listening {
+            background: #16a34a;
+            border-color: #86efac;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            animation: micPulse 1.4s ease-in-out infinite;
+        }
+        .mic-meter {
+            width: 34px;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(0, 0, 0, 0.35);
+            overflow: hidden;
+            display: none;
+        }
+        .dock-btn.listening .mic-meter { display: inline-block; }
+        .mic-meter i {
+            display: block;
+            height: 100%;
+            width: 0%;
+            background: #fef08a;
+            transition: width 60ms linear;
+        }
+        @keyframes micPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(22, 163, 74, 0.6); }
+            50% { box-shadow: 0 0 0 8px rgba(22, 163, 74, 0); }
+        }
+        .dock-counter {
+            font-size: 14.5px;
+            font-weight: 800;
+            color: #e2e8f0;
+            min-width: 62px;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+        }
+        .dock-dots { display: flex; align-items: center; gap: 6px; padding: 0 4px; }
+        .dock-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 999px;
+            border: none;
+            padding: 0;
+            background: rgba(255, 255, 255, 0.30);
+            cursor: pointer;
+            transition: width .22s ease, background .22s ease;
+        }
+        .dock-dot.active { width: 22px; background: var(--coral); }
+
+        .top-slide-tag {
+            position: fixed;
+            top: 16px;
+            right: 22px;
+            z-index: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 15px;
+            border-radius: 999px;
+            background: rgba(15, 23, 42, 0.80);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(10px);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: border-color .2s ease, background .2s ease;
+        }
+        .top-slide-tag.mic-on {
+            border-color: #4ade80;
+        }
+        .mic-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.35);
+            display: inline-block;
+            transition: background .2s ease, box-shadow .2s ease;
+        }
+        .top-slide-tag.mic-on .mic-dot {
+            background: #4ade80;
+            box-shadow: 0 0 8px #4ade80;
+        }
+
+        @media (max-width: 980px) {
+            .grid-3, .grid-4, .grid-2, .arch-flow { grid-template-columns: 1fr; }
+            .arch-arrow { transform: rotate(90deg); }
+            .slide { height: auto; min-height: 100vh; padding-top: 58px; padding-bottom: 100px; }
+            .dock-dots { display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <button class="top-slide-tag" id="topSlideTag" type="button" title="Click or press M to toggle finger-snap advance">
+        <span class="mic-dot" aria-hidden="true"></span>
+        <span id="topSlideLabel">01 / 13 · Title &amp; Vision</span>
+    </button>
+
+    <main class="deck" id="deck">
+        <!-- SLIDE 1: COVER -->
+        <section class="slide theme-hero in-view" data-title="Title & Vision">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-scrim" aria-hidden="true"></div>
+            <div class="slide-inner cover-center">
+                <div class="brand-lockup" data-anim style="--d:0">
+                    <span class="en">annadhara</span>
+                    <span class="hi">अन्नधारा</span>
+                </div>
+                <h1 class="cover-h1" data-anim style="--d:1">No plate wasted.<br>No child left hungry.</h1>
+                <p class="slide-lead" data-anim style="--d:2">
+                    An AI-assisted surplus food rescue &amp; Ashrama dispatch platform combining real-time spoilage triage, FCFS + Haversine GPS routing, and 4-digit PIN trust.
+                </p>
+                <div class="cover-pills" data-anim="pop" style="--d:3">
+                    <span class="cover-pill">AI Spoilage Triage</span>
+                    <span class="cover-pill">FCFS + Haversine GPS</span>
+                    <span class="cover-pill">Verified FSSAI &amp; NGOs</span>
+                    <span class="cover-pill">B2B Zero-Waste SaaS + CSR</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 2: INTRODUCTION & PROBLEM STATEMENT -->
+        <section class="slide theme-light" data-title="Introduction & Problem">
+            <div class="orb orb-a"></div>
+            <div class="orb orb-b"></div>
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">01 · INTRODUCTION &amp; PROBLEM STATEMENT</span>
+                <h2 class="slide-title" data-anim style="--d:1">Edible food goes to waste while<br><span class="accent-red">1 in 3 children remain undernourished.</span></h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Hostel messes, banquet halls, and bakeries generate daily surplus meals, yet lack a fast, verified channel to nearby shelters before spoilage.
+                </p>
+
+                <div class="grid-3">
+                    <article class="a-card blush" data-anim="pop" style="--d:3">
+                        <div class="stat-big"><span class="counter" data-target="32.9" data-dec="1">32.9</span>%</div>
+                        <h3>Underweight Under-5</h3>
+                        <p>NFHS-5 (Karnataka) shows <strong>32.9%</strong> underweight and <strong>35.4%</strong> stunted children under five.</p>
+                    </article>
+                    <article class="a-card blush" data-anim="pop" style="--d:4">
+                        <div class="stat-big"><span class="counter" data-target="78.2" data-dec="1">78.2</span>M t</div>
+                        <h3>India Food Waste / Yr</h3>
+                        <p>UNEP 2024 reports 78.2M tonnes wasted yearly (~55 kg per person), driving avoidable emissions.</p>
+                    </article>
+                    <article class="a-card mint" data-anim="pop" style="--d:5">
+                        <div class="stat-big green">&lt; 4 hrs</div>
+                        <h3>Last-Mile Bottleneck</h3>
+                        <p>Manual phone calls and unverified donors waste precious hours while cooked meals spoil.</p>
+                    </article>
+                </div>
+                <p style="margin-top:14px;font-size:14px;font-weight:700;color:var(--muted);" data-anim style="--d:6">
+                    Sources: National Family Health Survey (NFHS-5, 2019–21, Karnataka Factsheet) · UNEP Food Waste Index Report 2024
+                </p>
+            </div>
+        </section>
+
+        <!-- SLIDE 3: MARKET OPPORTUNITY -->
+        <section class="slide theme-blush" data-title="Market Opportunity">
+            <div class="orb orb-a"></div>
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">02 · MARKET OPPORTUNITY (TAM · SAM · SOM)</span>
+                <h2 class="slide-title" data-anim style="--d:1">A large, underserved <span class="accent-green">urban surplus ecosystem.</span></h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Fuelled by India’s Schedule VII CSR rules, ESG Scope-3 reporting, and FSSAI’s <em>Save Food Share Food</em> guidelines.
+                </p>
+
+                <div class="grid-3">
+                    <article class="a-card" data-anim="pop" style="--d:3">
+                        <span class="pill-badge pill-crit">TAM · INDIA</span>
+                        <div class="stat-big" style="margin-top:12px;">₹92,000 Cr</div>
+                        <h3>Annual Food Waste Value</h3>
+                        <p>78.2M tonnes across commercial catering, hotels, hostels, bakeries, and banquet halls.</p>
+                    </article>
+                    <article class="a-card" data-anim="pop" style="--d:4">
+                        <span class="pill-badge pill-high">SAM · KARNATAKA</span>
+                        <div class="stat-big" style="margin-top:12px;color:#d97706;">18,500+</div>
+                        <h3>Target Kitchens</h3>
+                        <p>Institutional messes, tech-park cafeterias &amp; banquet venues across Tier-1 &amp; Tier-2 cities.</p>
+                    </article>
+                    <article class="a-card mint" data-anim="pop" style="--d:5">
+                        <span class="pill-badge pill-std">SOM · YEAR 1 PILOT</span>
+                        <div class="stat-big green" style="margin-top:12px;">100+ Kitchens</div>
+                        <h3>West Bengaluru Hub</h3>
+                        <p>Nagarbhavi, Vijayanagar &amp; Rajajinagar corridor: 100 paid kitchens + 20 verified Ashramas.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 4: SOLUTION -->
+        <section class="slide theme-light" data-title="Our Solution">
+            <div class="orb orb-b"></div>
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">03 · THE ANNADHARA SOLUTION</span>
+                <h2 class="slide-title" data-anim style="--d:1">Verified surplus rescue in <span class="accent-red">3 simple steps.</span></h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Dual role-based portals synced every 4 seconds so donors upload effortlessly and dispatch coordinators route safely.
+                </p>
+
+                <div class="grid-3">
+                    <article class="a-card blush" data-anim="left" style="--d:3">
+                        <div class="icon-circle">1</div>
+                        <h3>Donor Posts (&lt; 30s)</h3>
+                        <p>FSSAI-verified kitchens select meal chips, servings, prep time, address, phone &amp; pickup notes.</p>
+                    </article>
+                    <article class="a-card mint" data-anim="pop" style="--d:4">
+                        <div class="icon-circle green">2</div>
+                        <h3>AI Triage &amp; GPS Match</h3>
+                        <p>Computes safe shelf life, urgency level, CO₂e saved, and nearest capacity-fit Ashramas.</p>
+                    </article>
+                    <article class="a-card" data-anim="right" style="--d:5">
+                        <div class="icon-circle">3</div>
+                        <h3>4-Digit PIN Handover</h3>
+                        <p>Coordinator assigns in FCFS order, issues a 4-digit PIN, and verifies collection on pickup.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 5: PROTOTYPE I — DONOR PORTAL & APPROVALS -->
+        <section class="slide theme-blush" data-title="Prototype: Donor Portal">
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">04 · PROTOTYPE I — FOOD DONOR &amp; APPROVAL GATE</span>
+                <h2 class="slide-title" data-anim style="--d:1">Strict Verification &amp; <span class="accent-green">Live Donor-to-Manager Sync</span></h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Every profile field, pickup phone, and food batch entered by a Donor updates on the Coordinator view automatically.
+                </p>
+
+                <div class="grid-2">
+                    <div class="browser-frame tall" data-anim="left" style="--d:3">
+                        <div class="browser-bar"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span class="browser-url">AnnaDhara — Food Donor Portal</span></div>
+                        <img src="assets/donor-portal.png" alt="AnnaDhara Food Donor Portal">
+                    </div>
+                    <div class="callout-list" data-anim="right" style="--d:4">
+                        <div class="a-card" style="padding:18px 20px;">
+                            <div class="state-chain">
+                                <span class="state-node" style="background:#fef3c7;color:#b45309;">PENDING</span>
+                                <span>→</span>
+                                <span class="state-node" style="background:#dcfce7;color:#15803d;">VERIFIED</span>
+                                <span>/</span>
+                                <span class="state-node" style="background:#fee2e2;color:#b91c1c;">DECLINED</span>
+                            </div>
+                            <p>Unapproved kitchens are blocked by Spring Boot <code>403 Forbidden</code> guards and unlock live upon Coordinator approval.</p>
+                        </div>
+                        <div class="callout-item">
+                            <div class="icon-circle">⚡</div>
+                            <div><strong>Quick-Fill &amp; Pickup Notes</strong><small>One-click meal chips plus gate &amp; container notes for Ashrama volunteers.</small></div>
+                        </div>
+                        <div class="callout-item">
+                            <div class="icon-circle green">PIN</div>
+                            <div><strong>Live 3-Step Tracker + PIN</strong><small>Tracks <em>Posted → Assigned → Collected</em> with Ashrama coordinator phone.</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 6: PROTOTYPE II — COORDINATOR RESCUE QUEUE -->
+        <section class="slide theme-light" data-title="Prototype: Rescue Queue">
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">05 · PROTOTYPE II — DISPATCH RESCUE QUEUE</span>
+                <h2 class="slide-title" data-anim style="--d:1">Live <span class="accent-red">FCFS &amp; Location-Sorted</span> Dispatch Queue</h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Coordinators approve accounts, assign the nearest verified Ashrama, and verify collection using a 4-digit handover PIN.
+                </p>
+
+                <div class="grid-2">
+                    <div class="browser-frame tall" data-anim="left" style="--d:3">
+                        <div class="browser-bar"><span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span><span class="browser-url">Coordinator — Rescue Queue (FCFS + Location)</span></div>
+                        <img src="assets/manager-queue.png" alt="Dispatch Manager Rescue Queue">
+                    </div>
+                    <div class="callout-list" data-anim="right" style="--d:4">
+                        <div class="callout-item">
+                            <div class="icon-circle">#1</div>
+                            <div><strong>FCFS + Ashrama Hub Sorting</strong><small>Defaults to earliest arrival (<code>id ASC</code>) or sorts live by distance to a chosen Ashrama.</small></div>
+                        </div>
+                        <div class="callout-item">
+                            <div class="icon-circle green">🔒</div>
+                            <div><strong>Pessimistic Claim Locking</strong><small>JPA <code>PESSIMISTIC_WRITE</code> ensures no two Ashramas can claim the same food batch.</small></div>
+                        </div>
+                        <div class="callout-item">
+                            <div class="icon-circle">✓</div>
+                            <div><strong>4-Digit PIN Verification</strong><small>Transitions batch from <code>CLAIMED → COLLECTED</code> and updates Meals Rescued &amp; CO₂e counters.</small></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 7: JAVA TECH STACK & ARCHITECTURE -->
+        <section class="slide theme-dark-gold" data-title="Java Tech Stack">
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">06 · JAVA MINI-PROJECT ARCHITECTURE &amp; STACK</span>
+                <h2 class="slide-title" data-anim style="--d:1">Built on <span class="accent-gold">Java 21 &amp; Spring Boot 3.4</span> with JPA &amp; MySQL</h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Layered Spring architecture (`Controller → Service → Repository → Entity`) with concurrent locking, role auth, and deterministic Java fallback.
+                </p>
+
+                <div class="arch-flow">
+                    <article class="a-card dark-glass" data-anim="left" style="--d:3">
+                        <div class="icon-circle gold">REST</div>
+                        <h3>Spring Web &amp; Security</h3>
+                        <p>REST controllers, <code>@Valid</code> Jakarta DTO validation, <code>@RestControllerAdvice</code> error handling, &amp; SHA-256 salted token auth.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Java 21 LTS</span>
+                            <span class="tech-tag">Spring Boot 3.4.1</span>
+                            <span class="tech-tag">Maven</span>
+                        </div>
+                    </article>
+
+                    <div class="arch-arrow" aria-hidden="true">⇄</div>
+
+                    <article class="a-card dark-glass" data-anim="pop" style="--d:4">
+                        <div class="icon-circle gold">JPA</div>
+                        <h3>Spring Data JPA &amp; DB</h3>
+                        <p>Hibernate entities (<code>Donation</code>, <code>Organization</code>, <code>UserAccount</code>), JPQL FCFS ordering, &amp; <code>@Lock(PESSIMISTIC_WRITE)</code>.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Hibernate ORM</span>
+                            <span class="tech-tag">MySQL 8 / H2</span>
+                            <span class="tech-tag">@Transactional</span>
+                        </div>
+                    </article>
+
+                    <div class="arch-arrow" aria-hidden="true">⇄</div>
+
+                    <article class="a-card dark-glass" data-anim="right" style="--d:5">
+                        <div class="icon-circle gold">TEST</div>
+                        <h3>Java Fallback &amp; Testing</h3>
+                        <p><code>TriageClientService</code> calls Python FastAPI via Spring <code>RestClient</code> with 100% Java fallback; verified by JUnit 5 + <code>MockMvc</code>.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">JUnit 5 + MockMvc</span>
+                            <span class="tech-tag">RestClient</span>
+                            <span class="tech-tag">FastAPI Helper</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 8: CORE ALGORITHMS & LIVE SIMULATOR -->
+        <section class="slide theme-light" data-title="Algorithms & Simulator">
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">07 · CORE ALGORITHMS &amp; INTERACTIVE MATCHING</span>
+                <h2 class="slide-title" data-anim style="--d:1"><span class="accent-green">FCFS Fairness</span> + <span class="accent-red">Haversine GPS</span> + Shelf-Life AI</h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Earliest batches are dispatched fairly (<code>id ASC</code>) while Haversine distance (R = 6,371 km) selects the nearest capacity-fit Ashrama.
+                </p>
+
+                <div class="grid-2">
+                    <div class="a-card" data-anim="left" style="--d:3">
+                        <h3>Shelf-Life &amp; CO₂e Engine</h3>
+                        <table class="clean-table">
+                            <thead><tr><th>Category</th><th>Room Temp</th><th>Hot Held</th><th>Fridge</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Cooked Meal</strong></td><td>4h (240m)</td><td>6h (360m)</td><td>24h</td></tr>
+                                <tr><td><strong>Bakery</strong></td><td>12h (720m)</td><td>6h (360m)</td><td>36h</td></tr>
+                                <tr><td><strong>Produce</strong></td><td>16h (960m)</td><td>4h (240m)</td><td>48h</td></tr>
+                            </tbody>
+                        </table>
+                        <p style="margin-top:14px;">
+                            <strong>CO₂e Saved:</strong> <code>1.125 kg CO₂e / meal</code><br>
+                            <strong>Tiers:</strong> <span class="pill-badge pill-crit">CRITICAL ≥75</span> <span class="pill-badge pill-high">HIGH 45–74</span> <span class="pill-badge pill-std">STANDARD &lt;45</span>
+                        </p>
+                    </div>
+
+                    <div class="a-card blush" data-anim="right" style="--d:4">
+                        <strong style="font-size:20px;">Interactive Haversine Simulator</strong>
+                        <p style="margin-top:4px;">Click a Donor Kitchen to rank Ashramas live:</p>
+                        <div class="sim-tabs">
+                            <button class="sim-btn active" type="button" data-donor="kalyana">Kalyana Mantapa</button>
+                            <button class="sim-btn" type="button" data-donor="ewit">EWIT Campus Mess</button>
+                            <button class="sim-btn" type="button" data-donor="bakery">Crust &amp; Crumb</button>
+                        </div>
+                        <div class="sim-bars" id="simBars"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 9: FEASIBILITY ANALYSIS -->
+        <section class="slide theme-blush" data-title="Feasibility Analysis">
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">08 · 4-PILLAR FEASIBILITY ANALYSIS</span>
+                <h2 class="slide-title" data-anim style="--d:1">Technically proven, <span class="accent-green">compliant &amp; asset-light</span></h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Zero delivery fleet or warehouse capex—making city-level deployment fast and capital-efficient.
+                </p>
+
+                <div class="grid-4">
+                    <article class="a-card" data-anim="pop" style="--d:3">
+                        <div class="icon-circle green">⚙</div>
+                        <h3>Technical</h3>
+                        <p>Full-stack Java + Python prototype verified with 4/4 integration tests and automatic AI fallback.</p>
+                    </article>
+                    <article class="a-card" data-anim="pop" style="--d:4">
+                        <div class="icon-circle">⚖</div>
+                        <h3>Legal / FSSAI</h3>
+                        <p>Aligned with FSSAI <em>Save Food Share Food</em>; mandatory FSSAI &amp; NGO verification + PIN audit trail.</p>
+                    </article>
+                    <article class="a-card" data-anim="pop" style="--d:5">
+                        <div class="icon-circle green">🚚</div>
+                        <h3>Operational</h3>
+                        <p>Ashrama volunteers within 1–3 km collect directly—cutting logistics overhead by &gt;80%.</p>
+                    </article>
+                    <article class="a-card" data-anim="pop" style="--d:6">
+                        <div class="icon-circle">₹</div>
+                        <h3>Economic</h3>
+                        <p>Lightweight cloud hosting (&lt; ₹3,500/mo per corridor) delivers ~82% SaaS gross margin.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 10: BUSINESS MODEL & PROFIT PROJECTIONS -->
+        <section class="slide theme-light" data-title="Business Model & Profit">
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">09 · REVENUE MODEL &amp; ILLUSTRATIVE 3-YEAR PROJECTION</span>
+                <h2 class="slide-title" data-anim style="--d:1">Free for Ashramas forever. <span class="accent-red">Profitable via B2B &amp; CSR.</span></h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Commercial kitchens and corporate sponsors pay for compliance, ESG Scope-3 reporting, and waste diversion.
+                </p>
+
+                <div class="grid-2">
+                    <div class="callout-list" data-anim="left" style="--d:3">
+                        <div class="callout-item">
+                            <div class="icon-circle">1</div>
+                            <div><strong>B2B Zero-Waste SaaS (₹2,499/mo avg)</strong><small>Hotels, banquet halls &amp; IT cafeterias get FSSAI audit logs &amp; ESG certificates.</small></div>
+                        </div>
+                        <div class="callout-item">
+                            <div class="icon-circle green">2</div>
+                            <div><strong>CSR Corridor Sponsorships (₹2.5L/yr)</strong><small>Schedule VII CSR funding per city hub with live meals &amp; CO₂e dashboards.</small></div>
+                        </div>
+                        <div class="callout-item">
+                            <div class="icon-circle">3</div>
+                            <div><strong>Carbon Credits &amp; Municipal Grants</strong><small>Monetize verified 1.125 kg CO₂e/meal offsets and urban wet-waste diversion.</small></div>
+                        </div>
+                    </div>
+
+                    <div class="a-card blush" data-anim="right" style="--d:4">
+                        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+                            <strong style="font-size:19px;">3-Year Financial Projection</strong>
+                            <span style="font-size:15px;font-weight:800;color:var(--slate);">
+                                <span style="color:#ef4f5f;">■ Revenue</span> &nbsp; <span style="color:#0b5d48;">■ Net Profit</span>
+                            </span>
+                        </div>
+                        <div class="profit-bars">
+                            <div class="yr-col">
+                                <div class="bar-pair">
+                                    <div class="pbar rev" style="height:26%;"><span>₹32L</span></div>
+                                    <div class="pbar net" style="height:10%;"><span>₹10L</span></div>
+                                </div>
+                                <div class="yr-label">Year 1 (31%)</div>
+                            </div>
+                            <div class="yr-col">
+                                <div class="bar-pair">
+                                    <div class="pbar rev" style="height:58%;"><span>₹1.48 Cr</span></div>
+                                    <div class="pbar net" style="height:29%;"><span>₹70L</span></div>
+                                </div>
+                                <div class="yr-label">Year 2 (47%)</div>
+                            </div>
+                            <div class="yr-col">
+                                <div class="bar-pair">
+                                    <div class="pbar rev" style="height:96%;"><span>₹4.10 Cr</span></div>
+                                    <div class="pbar net" style="height:55%;"><span>₹2.25 Cr</span></div>
+                                </div>
+                                <div class="yr-label">Year 3 (55%)</div>
+                            </div>
+                        </div>
+                        <table class="clean-table" style="margin-top:8px;font-size:15.5px;">
+                            <thead><tr><th>Milestone</th><th>Kitchens</th><th>CSR Hubs</th><th>OpEx</th></tr></thead>
+                            <tbody>
+                                <tr><td><strong>Yr 1</strong> West BLR</td><td>100</td><td>3</td><td>₹22L</td></tr>
+                                <tr><td><strong>Yr 2</strong> BLR + Mysuru</td><td>450</td><td>10</td><td>₹78L</td></tr>
+                                <tr><td><strong>Yr 3</strong> 4 Cities</td><td>1,200</td><td>24</td><td>₹1.85 Cr</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 11: COMPETITIVE ADVANTAGE -->
+        <section class="slide theme-blush" data-title="Competitive Edge">
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">10 · COMPETITIVE DIFFERENTIATION</span>
+                <h2 class="slide-title" data-anim style="--d:1">Why AnnaDhara beats <span class="accent-red">WhatsApp groups</span> &amp; manual banks</h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Purpose-built for perishable institutional surplus with strict verification and audit-grade impact metrics.
+                </p>
+
+                <div class="a-card" style="margin-top:20px;overflow-x:auto;" data-anim="pop" style="--d:3">
+                    <table class="clean-table" style="font-size:17px;">
+                        <thead>
+                            <tr>
+                                <th>Capability</th>
+                                <th>AnnaDhara</th>
+                                <th>WhatsApp Groups</th>
+                                <th>Traditional Food Banks</th>
+                                <th>Discount Apps</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td><strong>AI Shelf-Life &amp; Urgency Triage</strong></td><td class="chk-y">✓ Real-time (0–100)</td><td class="chk-n">✕ Guesswork</td><td class="chk-n">✕ None</td><td class="chk-n">✕ Fixed slots</td></tr>
+                            <tr><td><strong>FCFS + Haversine Capacity Match</strong></td><td class="chk-y">✓ Automated</td><td class="chk-n">✕ Broadcast chaos</td><td class="chk-m">◐ Manual dispatch</td><td class="chk-n">✕ Consumer pickup</td></tr>
+                            <tr><td><strong>FSSAI &amp; Ashrama Verification</strong></td><td class="chk-y">✓ Mandatory Gate</td><td class="chk-n">✕ Unverified</td><td class="chk-y">✓ Manual</td><td class="chk-m">◐ Merchant only</td></tr>
+                            <tr><td><strong>4-Digit PIN Handover Proof</strong></td><td class="chk-y">✓ Built-in OTP</td><td class="chk-n">✕ No proof</td><td class="chk-m">◐ Paper logs</td><td class="chk-y">✓ Order QR</td></tr>
+                            <tr><td><strong>Verified CO₂e &amp; CSR Ledger</strong></td><td class="chk-y">✓ Per-meal audit</td><td class="chk-n">✕ None</td><td class="chk-m">◐ Estimates</td><td class="chk-n">✕ Commercial only</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 12: PILOT VALIDATION & RISK MITIGATION -->
+        <section class="slide theme-light" data-title="Pilot & Risks">
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">11 · WEST BENGALURU PILOT &amp; RISK MITIGATION</span>
+                <h2 class="slide-title" data-anim style="--d:1"><span class="accent-green">890 Daily Meal Capacity</span> Across Verified Ashramas</h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Validated with real West Bengaluru partners and engineered to eliminate safety, concurrency, and uptime risks.
+                </p>
+
+                <div class="grid-4">
+                    <article class="a-card mint" data-anim="pop" style="--d:3">
+                        <div class="stat-big green">250</div>
+                        <h3>Karnataka Mahila Trust</h3>
+                        <p>Nagarbhavi 2nd Stage · Lakshmi Devi R</p>
+                    </article>
+                    <article class="a-card mint" data-anim="pop" style="--d:4">
+                        <div class="stat-big green">180</div>
+                        <h3>Ramakrishna Sharadha</h3>
+                        <p>Annapurneshwari Nagar · Ashrama Hub</p>
+                    </article>
+                    <article class="a-card mint" data-anim="pop" style="--d:5">
+                        <div class="stat-big green">140</div>
+                        <h3>Punarjanma Ashraya</h3>
+                        <p>Anjana Nagar · Manjunath Gowda</p>
+                    </article>
+                    <article class="a-card mint" data-anim="pop" style="--d:6">
+                        <div class="stat-big green">320</div>
+                        <h3>Vijayanagar Annapoorna</h3>
+                        <p>4th Main, Vijayanagar · Suma Kulkarni</p>
+                    </article>
+                </div>
+
+                <div class="grid-3" style="margin-top:16px;">
+                    <div class="a-card" data-anim style="--d:7">
+                        <h3>Spoilage Liability</h3>
+                        <p>FSSAI-only donor gate + automated safe-window expiry alerts.</p>
+                    </div>
+                    <div class="a-card" data-anim style="--d:8">
+                        <h3>Double Claims</h3>
+                        <p><code>PESSIMISTIC_WRITE</code> locks guarantee one Ashrama per batch.</p>
+                    </div>
+                    <div class="a-card" data-anim style="--d:9">
+                        <h3>AI Service Downtime</h3>
+                        <p>Deterministic Java fallback keeps routing 100% online.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SLIDE 13: ROADMAP & THANK YOU -->
+        <section class="slide theme-emerald" data-title="Roadmap & Thank You">
+            <div class="slide-inner">
+                <span class="kicker" data-anim style="--d:0">12 · 12-MONTH ROADMAP &amp; CLOSING</span>
+                <h2 class="slide-title" data-anim style="--d:1">From West Bengaluru Pilot to<br><span class="accent-gold">Karnataka’s Zero-Waste Food Grid.</span></h2>
+                <p class="slide-lead" data-anim style="--d:2">
+                    Scaling verified surplus food rescue across hostel messes, banquet halls, and CSR corridors.
+                </p>
+
+                <div class="grid-4">
+                    <article class="a-card dark-glass" data-anim="pop" style="--d:3">
+                        <div class="icon-circle gold">Q1</div>
+                        <h3>West BLR Pilot</h3>
+                        <p>25 hostels &amp; banquet halls + 10 Ashramas in Nagarbhavi–Vijayanagar.</p>
+                    </article>
+                    <article class="a-card dark-glass" data-anim="pop" style="--d:4">
+                        <div class="icon-circle gold">Q2</div>
+                        <h3>WhatsApp &amp; GPS</h3>
+                        <p>Instant volunteer pickup alerts, OTP bots &amp; live ETA tracking.</p>
+                    </article>
+                    <article class="a-card dark-glass" data-anim="pop" style="--d:5">
+                        <div class="icon-circle gold">Q3</div>
+                        <h3>SaaS + CSR Launch</h3>
+                        <p>100+ paid kitchens and 3 corporate CSR-sponsored corridors.</p>
+                    </article>
+                    <article class="a-card dark-glass" data-anim="pop" style="--d:6">
+                        <div class="icon-circle gold">Q4</div>
+                        <h3>Multi-City Scale</h3>
+                        <p>Expand coordinator hubs to Mysuru, Mangaluru &amp; Hubballi.</p>
+                    </article>
+                </div>
+
+                <div class="a-card dark-glass" style="margin-top:22px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;" data-anim style="--d:7">
+                    <div>
+                        <strong style="font-size:24px;font-family:var(--font-editorial);">Thank You — Questions &amp; Live Demo</strong>
+                        <p style="margin-top:4px;">AnnaDhara (अन्नधारा) · No plate wasted. No child left hungry.</p>
+                    </div>
+                    <button class="cover-cta" id="restartDeckBtn" type="button" style="margin-top:0;">↻ Back to Slide 1</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const deck = document.getElementById("deck");
+        const slides = Array.from(document.querySelectorAll(".slide"));
+        const progressFill = document.getElementById("progressFill");
+        const topSlideTag = document.getElementById("topSlideTag");
+        const topSlideLabel = document.getElementById("topSlideLabel");
+        let currentIndex = 0;
+
+        function goToSlide(index) {
+            const target = Math.max(0, Math.min(slides.length - 1, index));
+            currentIndex = target;
+            slides[target].scrollIntoView({ behavior: "smooth", block: "start" });
+            updateHud(target);
+        }
+
+        function updateHud(index) {
+            currentIndex = index;
+            const num = String(index + 1).padStart(2, "0");
+            const total = String(slides.length).padStart(2, "0");
+            topSlideLabel.textContent = `${num} / ${total} · ${slides[index].dataset.title || "Slide"}`;
+            progressFill.style.width = `${((index + 1) / slides.length) * 100}%`;
+        }
+
+        // Re-trigger animations cleanly every time a slide snaps into view
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                const idx = slides.indexOf(entry.target);
+                if (entry.isIntersecting && entry.intersectionRatio >= 0.45) {
+                    entry.target.classList.add("in-view");
+                    if (idx !== -1) updateHud(idx);
+                    animateSlideCounters(entry.target);
+                } else if (entry.intersectionRatio < 0.15) {
+                    entry.target.classList.remove("in-view");
+                }
+            });
+        }, { root: deck, threshold: [0.15, 0.45] });
+
+        slides.forEach((slide) => observer.observe(slide));
+
+        function animateSlideCounters(slide) {
+            slide.querySelectorAll(".counter").forEach((el) => {
+                const target = Number(el.dataset.target || 0);
+                const dec = Number(el.dataset.dec || 0);
+                const started = performance.now();
+                const dur = 750;
+                function step(now) {
+                    const p = Math.min(1, (now - started) / dur);
+                    const eased = 1 - Math.pow(1 - p, 3);
+                    el.textContent = (target * eased).toFixed(dec);
+                    if (p < 1) requestAnimationFrame(step);
+                    else el.textContent = target.toFixed(dec);
+                }
+                requestAnimationFrame(step);
+            });
+        }
+
+        document.getElementById("restartDeckBtn")?.addEventListener("click", () => goToSlide(0));
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) {
+                document.documentElement.requestFullscreen?.().catch(() => {});
+            } else {
+                document.exitFullscreen?.().catch(() => {});
+            }
+        }
+
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "ArrowRight" || event.key === "ArrowDown" || event.key === "PageDown" || event.key === " ") {
+                event.preventDefault();
+                goToSlide(currentIndex + 1);
+            } else if (event.key === "ArrowLeft" || event.key === "ArrowUp" || event.key === "PageUp") {
+                event.preventDefault();
+                goToSlide(currentIndex - 1);
+            } else if (event.key === "Home") {
+                event.preventDefault();
+                goToSlide(0);
+            } else if (event.key === "End") {
+                event.preventDefault();
+                goToSlide(slides.length - 1);
+            } else if (event.key.toLowerCase() === "f") {
+                toggleFullscreen();
+            } else if (event.key.toLowerCase() === "m") {
+                toggleSnapMic();
+            }
+        });
+
+        // Subtle Finger-Snap Mic Control (click top-right slide badge or press M)
+        let audioCtx = null;
+        let micStream = null;
+        let snapListening = false;
+        let snapRafId = null;
+        let lastSnapAt = 0;
+
+        async function toggleSnapMic() {
+            if (snapListening) {
+                stopSnapMic();
+                return;
+            }
+            if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+                return;
+            }
+            try {
+                micStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === "suspended") await audioCtx.resume();
+
+                const source = audioCtx.createMediaStreamSource(micStream);
+                const analyser = audioCtx.createAnalyser();
+                analyser.fftSize = 512;
+                analyser.smoothingTimeConstant = 0.0;
+                source.connect(analyser);
+
+                const timeBuf = new Float32Array(analyser.fftSize);
+                const freqBuf = new Uint8Array(analyser.frequencyBinCount);
+                const binHz = audioCtx.sampleRate / analyser.fftSize;
+                const lowMaxBin = Math.max(1, Math.floor(700 / binHz));
+                const snapMinBin = Math.max(lowMaxBin + 1, Math.floor(1400 / binHz));
+                const snapMaxBin = Math.min(freqBuf.length - 1, Math.ceil(7500 / binHz));
+
+                let peakBaseline = 0.025;
+                let hfBaseline = 16;
+                const startedAt = performance.now();
+                lastSnapAt = startedAt + 900;
+                snapListening = true;
+                topSlideTag.classList.add("mic-on");
+
+                const monitor = () => {
+                    if (!snapListening) return;
+                    analyser.getFloatTimeDomainData(timeBuf);
+                    analyser.getByteFrequencyData(freqBuf);
+
+                    let rawPeak = 0;
+                    for (let i = 0; i < timeBuf.length; i += 1) {
+                        const v = Math.abs(timeBuf[i]);
+                        if (v > rawPeak) rawPeak = v;
+                    }
+
+                    let hfSum = 0;
+                    let hfCount = 0;
+                    for (let b = snapMinBin; b <= snapMaxBin; b += 1) {
+                        hfSum += freqBuf[b];
+                        hfCount += 1;
+                    }
+                    const hfAvg = hfCount ? (hfSum / hfCount) : 0;
+
+                    let lowSum = 0;
+                    for (let b = 1; b <= lowMaxBin; b += 1) {
+                        lowSum += freqBuf[b];
+                    }
+                    const lowAvg = lowSum / lowMaxBin;
+
+                    const now = performance.now();
+                    if (now < startedAt + 900) {
+                        peakBaseline = peakBaseline * 0.85 + Math.max(rawPeak, 0.012) * 0.15;
+                        hfBaseline = hfBaseline * 0.85 + Math.max(hfAvg, 8) * 0.15;
+                        snapRafId = requestAnimationFrame(monitor);
+                        return;
+                    }
+
+                    const isSharpImpulse = rawPeak > 0.048 && rawPeak > (peakBaseline * 3.1);
+                    const isBrightSnap = hfAvg > 20 && hfAvg > (hfBaseline * 1.9) && hfAvg >= (lowAvg * 0.65);
+
+                    if (isSharpImpulse && isBrightSnap && (now - lastSnapAt) > 1300) {
+                        lastSnapAt = now;
+                        const nextIdx = currentIndex < slides.length - 1 ? currentIndex + 1 : 0;
+                        goToSlide(nextIdx);
+                    } else {
+                        peakBaseline = peakBaseline * 0.94 + Math.max(Math.min(rawPeak, 0.16), 0.012) * 0.06;
+                        hfBaseline = hfBaseline * 0.94 + Math.max(Math.min(hfAvg, 65), 8) * 0.06;
+                    }
+                    snapRafId = requestAnimationFrame(monitor);
+                };
+                snapRafId = requestAnimationFrame(monitor);
+            } catch {
+                stopSnapMic();
+            }
+        }
+
+        function stopSnapMic() {
+            snapListening = false;
+            if (snapRafId) cancelAnimationFrame(snapRafId);
+            micStream?.getTracks().forEach((t) => t.stop());
+            audioCtx?.close().catch(() => {});
+            micStream = null;
+            audioCtx = null;
+            topSlideTag.classList.remove("mic-on");
+        }
+
+        topSlideTag.addEventListener("click", toggleSnapMic);
+
+        // Interactive Haversine GPS Simulator
+        const DONOR_POINTS = {
+            kalyana: { lat: 12.9614, lon: 77.5142 },
+            ewit: { lat: 12.9845, lon: 77.4838 },
+            bakery: { lat: 12.9695, lon: 77.5356 },
+        };
+        const ASHRAMAS = [
+            { name: "Karnataka Mahila & Children Welfare Trust", lat: 12.9592, lon: 77.5110, cap: 250 },
+            { name: "Ramakrishna Sharadha Shakthi Kendra", lat: 12.9765, lon: 77.5038, cap: 180 },
+            { name: "Punarjanma Ashraya Dhama", lat: 12.9818, lon: 77.4865, cap: 140 },
+            { name: "Vijayanagar Annapoorna Kitchen", lat: 12.9708, lon: 77.5332, cap: 320 },
+        ];
+
+        function haversine(lat1, lon1, lat2, lon2) {
+            const rad = (d) => (d * Math.PI) / 180;
+            const dLat = rad(lat2 - lat1);
+            const dLon = rad(lon2 - lon1);
+            const a = Math.sin(dLat / 2) ** 2 + Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLon / 2) ** 2;
+            return 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(Math.max(0, 1 - a)));
+        }
+
+        function renderSimulator(donorKey) {
+            const d = DONOR_POINTS[donorKey];
+            const ranked = ASHRAMAS.map((a) => ({
+                ...a,
+                km: haversine(d.lat, d.lon, a.lat, a.lon),
+            })).sort((x, y) => x.km - y.km);
+
+            const maxKm = Math.max(...ranked.map((r) => r.km), 1);
+            const wrap = document.getElementById("simBars");
+            wrap.innerHTML = ranked.map((r, idx) => {
+                const closenessPct = Math.max(18, Math.round((1 - (r.km / (maxKm + 1.5))) * 100));
+                return `
+                    <div class="sim-row ${idx === 0 ? "best" : ""}">
+                        <div class="sim-row-head">
+                            <span>${idx === 0 ? "★ Nearest: " : ""}${r.name}</span>
+                            <span>${r.km.toFixed(2)} km · cap ${r.cap}</span>
+                        </div>
+                        <div class="sim-track"><div class="sim-fill" style="width:${closenessPct}%"></div></div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        document.querySelectorAll(".sim-btn[data-donor]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                document.querySelectorAll(".sim-btn[data-donor]").forEach((b) => b.classList.remove("active"));
+                btn.classList.add("active");
+                renderSimulator(btn.dataset.donor);
+            });
+        });
+        renderSimulator("kalyana");
+    </script>
+</body>
+</html>

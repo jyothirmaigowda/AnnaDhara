@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071a16">
+    <meta name="description" content="AnnaDhara connects surplus food with verified NGO partners across West Bengaluru.">
+    <title>AnnaDhara — Nourishment, in motion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+    <!-- Humanitarian Motion Starting Experience -->
+    <div class="landing-experience" id="landingExperience">
+        <!-- Stage 1: Full-viewport Humanitarian Motion Hero -->
+        <section class="z-hero" id="zHero" aria-label="AnnaDhara introduction">
+            <div class="z-hero-reel" aria-hidden="true">
+                <div class="z-reel-slide z-slide-hunger" style="background-image: url('/assets/hero-hunger.jpg');"></div>
+                <div class="z-reel-slide z-slide-community" style="background-image: url('/assets/hero-community.jpg');"></div>
+                <div class="z-reel-steam"></div>
+                <div class="z-reel-scrim"></div>
+            </div>
+
+            <div class="z-hero-topbar">
+                <div class="z-brand-badge">
+                    <span class="z-ad-pill">AD</span>
+                    <span>Karnataka Food Rescue &amp; Hunger Relief</span>
+                </div>
+                <button class="z-skip-btn" id="skipToDashboardBtn" type="button">
+                    Portal Login <span aria-hidden="true">→</span>
+                </button>
+            </div>
+
+            <div class="z-hero-center">
+                <div class="z-wordmark">
+                    <span class="z-wordmark-main">annadhara</span>
+                    <span class="z-wordmark-dev">अन्नधारा</span>
+                </div>
+                <h1 class="z-hero-title">
+                    No plate wasted.<br>
+                    No child left hungry.
+                </h1>
+                <p class="z-hero-subtitle">
+                    In Karnataka, <strong>32.9%</strong> of children under five are underweight and <strong>35.4%</strong> face chronic undernutrition (NFHS-5), while India wastes <strong>78.2 million tonnes</strong> of food every year (UNEP 2024). Instead of letting safe meals go to waste, AnnaDhara routes them directly to verified shelters before spoilage.
+                </p>
+                <div class="z-hero-ctas">
+                    <button class="z-pill-btn z-pill-primary" id="enterWorkspaceBtn" type="button">
+                        <span class="z-pill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                        </span>
+                        <span class="z-pill-text">
+                            <small>MANAGE QUEUE &amp; ASHRAMAS</small>
+                            <strong>Dispatch Manager Login</strong>
+                        </span>
+                    </button>
+                    <button class="z-pill-btn z-pill-secondary" id="landingLogBtn" type="button">
+                        <span class="z-pill-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                        </span>
+                        <span class="z-pill-text">
+                            <small>UPLOAD LEFTOVER FOOD</small>
+                            <strong>Food Donor Login</strong>
+                        </span>
+                    </button>
+                </div>
+            </div>
+
+            <button class="z-scroll-cue" id="scrollToMissionBtn" type="button">
+                <span>See Karnataka hunger &amp; rescue data</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7l5 5 5-5M5 12l5 5 5-5"/></svg>
+            </button>
+        </section>
+
+        <!-- Stage 2: Karnataka Hunger Data & Humble Meal Sharing Section -->
+        <section class="z-mission" id="zMission" aria-label="Karnataka hunger context and live rescue impact">
+            <svg class="z-ribbon z-ribbon-left" viewBox="0 0 320 640" fill="none" aria-hidden="true">
+                <path d="M-20 40 C 190 95, 250 220, 90 300 C -40 365, 165 445, 70 610" stroke="#CBD5E1" stroke-width="1.3"/>
+            </svg>
+            <svg class="z-ribbon z-ribbon-right" viewBox="0 0 360 640" fill="none" aria-hidden="true">
+                <path d="M220 -10 C 120 120, 260 225, 345 310 C 405 370, 190 420, 170 620" stroke="#CBD5E1" stroke-width="1.3"/>
+            </svg>
+
+            <div class="z-float-dish dish-thali" aria-hidden="true">
+                <img src="/assets/float-simple-thali.jpg" alt="">
+            </div>
+
+            <figure class="z-story-card" aria-hidden="true">
+                <img src="/assets/hero-community.jpg" alt="">
+                <figcaption>Warm meals reaching local families</figcaption>
+            </figure>
+
+            <div class="z-mission-inner">
+                <span class="z-mission-kicker">KARNATAKA REALITY · NFHS-5 &amp; UNEP DATA</span>
+                <h2 class="z-mission-title">
+                    Share good food<br>instead of wasting it.
+                </h2>
+                <p class="z-mission-copy">
+                    Every unserved meal from a hostel mess, wedding hall, or kitchen can feed a hungry child or elder nearby. AnnaDhara matches safe surplus food with nearby shelters in minutes.
+                </p>
+
+                <div class="z-stats-pill" aria-label="Karnataka hunger and India food waste statistics">
+                    <div class="z-stat-cell">
+                        <div class="z-stat-value-wrap">
+                            <strong>32.9%</strong>
+                            <span>children under 5 underweight in Karnataka</span>
+                        </div>
+                        <span class="z-stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32"><circle cx="16" cy="11" r="4.5" fill="#FEE2E2" stroke="#1E293B" stroke-width="1.6"/><path d="M8 26c0-4.5 3.6-8 8-8s8 3.5 8 8" fill="#FEE2E2" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/></svg>
+                        </span>
+                    </div>
+                    <div class="z-stat-divider" aria-hidden="true"></div>
+                    <div class="z-stat-cell">
+                        <div class="z-stat-value-wrap">
+                            <strong>35.4%</strong>
+                            <span>children under 5 stunted in Karnataka</span>
+                        </div>
+                        <span class="z-stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32"><path d="M16 26s-9-5.8-9-12.2A5.3 5.3 0 0 1 16 10a5.3 5.3 0 0 1 9 3.8C25 20.2 16 26 16 26Z" fill="#DCFCE7" stroke="#0B5D48" stroke-width="1.7"/></svg>
+                        </span>
+                    </div>
+                    <div class="z-stat-divider" aria-hidden="true"></div>
+                    <div class="z-stat-cell">
+                        <div class="z-stat-value-wrap">
+                            <strong>78.2M tonnes</strong>
+                            <span>food wasted yearly in India (55 kg/person)</span>
+                        </div>
+                        <span class="z-stat-icon" aria-hidden="true">
+                            <svg viewBox="0 0 32 32"><path d="M6 15h20a10 10 0 0 1-20 0Z" fill="#FEF3C7" stroke="#1E293B" stroke-width="1.6"/><path d="M4 15h24" stroke="#1E293B" stroke-width="1.6" stroke-linecap="round"/><path d="M12 10c0-2 1.5-2.5 1.5-4M19 10c0-2 1.5-2.5 1.5-4" stroke="#D97706" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        </span>
+                    </div>
+                </div>
+
+                <p class="z-data-citation">
+                    Sources: National Family Health Survey (NFHS-5, 2019–21, Karnataka: 32.9% underweight, 35.4% stunted, 19.5% wasted) · UNEP Food Waste Index Report 2024
+                </p>
+
+                <div class="z-mission-cta-row">
+                    <button class="z-enter-dashboard-btn" id="missionEnterBtn" type="button">
+                        Sign In to AnnaDhara Platform <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stage 3: Feature Showcase with Center Phone Mockup (Reference Image 1) -->
+        <section class="z-features" id="zFeatures" aria-label="AnnaDhara platform capabilities">
+            <div class="z-features-inner">
+                <h2 class="z-features-title">What’s waiting for you<br>on AnnaDhara?</h2>
+                <p class="z-features-copy">
+                    Our platform is built to help donors and Ashramas move safe surplus food fast — with verified trust and zero guesswork.
+                </p>
+
+                <div class="z-features-stage">
+                    <div class="z-feat-col z-feat-left">
+                        <div class="z-feat-tile">
+                            <span class="z-feat-icon icon-warm"><svg viewBox="0 0 28 28"><circle cx="14" cy="14" r="9" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/><path d="M14 9v5l3 2" stroke="#92400E" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+                            <strong>AI Shelf-Life</strong>
+                        </div>
+                        <div class="z-feat-tile">
+                            <span class="z-feat-toggle" aria-hidden="true"><i></i></span>
+                            <strong>Verified Only</strong>
+                        </div>
+                        <div class="z-feat-tile">
+                            <span class="z-feat-icon icon-rose"><svg viewBox="0 0 28 28"><rect x="5" y="6" width="18" height="16" rx="4" fill="#FFE4E6" stroke="#E11D48" stroke-width="1.6"/><path d="M9 12h10M9 16h6" stroke="#E11D48" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+                            <strong>FCFS Queue</strong>
+                        </div>
+                        <div class="z-feat-tile">
+                            <span class="z-feat-icon icon-mint"><svg viewBox="0 0 28 28"><path d="M21 5C11 5.5 6 10.5 6 17c0 3 2.2 5 5 5 6.5 0 10.5-6.5 10-17Z" fill="#DCFCE7" stroke="#059669" stroke-width="1.6"/><path d="M6 23c2.5-5 6.5-9 11-12" stroke="#059669" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                            <strong>CO₂e Impact</strong>
+                        </div>
+                    </div>
+
+                    <div class="z-phone-mockup" aria-hidden="true">
+                        <div class="z-phone-notch"></div>
+                        <div class="z-phone-screen">
+                            <div class="z-phone-card">
+                                <span class="z-phone-badge">
+                                    <svg viewBox="0 0 36 36"><rect x="6" y="8" width="24" height="20" rx="4" fill="#FEE2E2" stroke="#EF4F5F" stroke-width="1.8"/><path d="M12 6v4M24 6v4M6 14h24" stroke="#EF4F5F" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="21" r="2.2" fill="#0B5D48"/><circle cx="22" cy="21" r="2.2" fill="#0B5D48"/></svg>
+                                </span>
+                                <strong>4-Digit PIN<br>Handover</strong>
+                                <small>Verified pickup every time</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="z-feat-col z-feat-right">
+                        <div class="z-feat-tile">
+                            <span class="z-feat-icon icon-mint"><svg viewBox="0 0 28 28"><path d="M14 4c-4.2 0-7.5 3.3-7.5 7.4 0 5.5 7.5 12.6 7.5 12.6s7.5-7.1 7.5-12.6C21.5 7.3 18.2 4 14 4Z" fill="#DCFCE7" stroke="#059669" stroke-width="1.6"/><circle cx="14" cy="11.2" r="2.5" fill="#059669"/></svg></span>
+                            <strong>Location Match</strong>
+                        </div>
+                        <div class="z-feat-tile">
+                            <span class="z-feat-icon icon-blue"><svg viewBox="0 0 28 28"><path d="M5 13 14 6l9 7v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9Z" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/><path d="M11 22v-6h6v6" stroke="#0284C7" stroke-width="1.6"/></svg></span>
+                            <strong>Ashrama Hub</strong>
+                        </div>
+                        <div class="z-feat-tile">
+                            <span class="z-feat-icon icon-warm"><svg viewBox="0 0 28 28"><path d="M6 15h16a8 8 0 0 1-16 0Z" fill="#FEF3C7" stroke="#D97706" stroke-width="1.6"/><path d="M4 15h20" stroke="#D97706" stroke-width="1.6" stroke-linecap="round"/></svg></span>
+                            <strong>Donor Portal</strong>
+                        </div>
+                        <div class="z-feat-tile">
+                            <span class="z-feat-icon icon-rose"><svg viewBox="0 0 28 28"><path d="M4 14h5l2.5-6 4.5 12 2.5-6H24" stroke="#E11D48" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>
+                            <strong>Live Status</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stage 4: Dark Gold Curved Banner (Reference Image 2) -->
+        <section class="z-gold-banner" id="zGoldBanner" aria-label="AnnaDhara trust pillars">
+            <div class="z-gold-curve" aria-hidden="true"></div>
+            <div class="z-gold-coin coin-left" aria-hidden="true"><span>AD</span></div>
+            <div class="z-gold-coin coin-right" aria-hidden="true"><span>★</span></div>
+
+            <div class="z-gold-inner">
+                <div class="z-gold-wordmark">annadhara</div>
+                <div class="z-gold-title">ANNA SEVA</div>
+                <p class="z-gold-subtitle">Karnataka’s Verified Surplus Food<br>Rescue &amp; Shelter Network</p>
+
+                <div class="z-gold-divider"><span>★ CORE PILLARS ★</span></div>
+
+                <div class="z-gold-pillars">
+                    <div class="z-gold-pillar">
+                        <span class="z-gold-pillar-icon" aria-hidden="true">
+                            <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="rgba(212,175,55,0.12)" stroke="#D4AF37" stroke-width="1.5"/><path d="M18 10v8l5 3" stroke="#F6E27A" stroke-width="1.8" stroke-linecap="round"/></svg>
+                        </span>
+                        <div>
+                            <strong>First-Come &amp; Nearest Priority</strong>
+                            <small>Routes earliest safe food to closest verified Ashramas</small>
+                        </div>
+                    </div>
+                    <div class="z-gold-pillar">
+                        <span class="z-gold-pillar-icon" aria-hidden="true">
+                            <svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="14" fill="rgba(212,175,55,0.12)" stroke="#D4AF37" stroke-width="1.5"/><path d="m12.5 18.5 3.8 3.8 7.5-8" stroke="#F6E27A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+                        </span>
+                        <div>
+                            <strong>100% Verified Accounts &amp; PINs</strong>
+                            <small>FSSAI / NGO ID checks plus 4-digit pickup verification</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Stage 5: Portal CTA Card with QR-Style Quick Launch (Reference Image 3) -->
+        <section class="z-bottom-cta" id="zBottomCta" aria-label="Launch AnnaDhara portals">
+            <div class="z-cta-card">
+                <div class="z-cta-left">
+                    <h2>Start rescuing food today!</h2>
+                    <p>Sign in as a Dispatch Manager to manage Ashrama contacts, or as a Food Donor to upload leftover meals.</p>
+                    <div class="z-cta-buttons">
+                        <button class="z-pill-btn z-pill-primary" id="section5DispatchBtn" type="button">
+                            <span class="z-pill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+                            </span>
+                            <span class="z-pill-text">
+                                <small>COORDINATOR</small>
+                                <strong>Dispatch Portal</strong>
+                            </span>
+                        </button>
+                        <button class="z-pill-btn z-pill-dark" id="section5DonorBtn" type="button">
+                            <span class="z-pill-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+                            </span>
+                            <span class="z-pill-text">
+                                <small>KITCHEN / EVENT</small>
+                                <strong>Food Donor Portal</strong>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="z-cta-right">
+                    <button class="z-qr-phone" id="qrPortalCardBtn" type="button" title="Click to open AnnaDhara Portal Login">
+                        <div class="z-phone-notch"></div>
+                        <div class="z-qr-screen">
+                            <span>Click or scan to<br>open the portal</span>
+                            <svg class="z-qr-svg" viewBox="0 0 120 120" aria-hidden="true">
+                                <rect x="8" y="8" width="32" height="32" rx="6" fill="none" stroke="#EF4F5F" stroke-width="6"/>
+                                <rect x="18" y="18" width="12" height="12" rx="2" fill="#EF4F5F"/>
+                                <rect x="80" y="8" width="32" height="32" rx="6" fill="none" stroke="#EF4F5F" stroke-width="6"/>
+                                <rect x="90" y="18" width="12" height="12" rx="2" fill="#EF4F5F"/>
+                                <rect x="8" y="80" width="32" height="32" rx="6" fill="none" stroke="#EF4F5F" stroke-width="6"/>
+                                <rect x="18" y="90" width="12" height="12" rx="2" fill="#EF4F5F"/>
+                                <path d="M50 10h8v8h-8zM64 10h8v14h-8zM50 26h12v8H50zM10 50h14v8H10zM32 50h8v14h-8zM48 48h24v24H48zM80 50h12v8H80zM100 50h12v14h-12zM50 82h14v8H50zM72 80h10v16H72zM90 82h20v8H90zM50 98h8v14h-8zM66 102h18v10H66zM92 98h18v14H92z" fill="#0F172A"/>
+                                <rect x="55" y="55" width="10" height="10" rx="2" fill="#B8F36B"/>
+                            </svg>
+                            <small>annadhara.org</small>
+                        </div>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Dedicated Dual-Role Zomato-Themed Login & Donor Registration -->
+    <div class="login-page is-hidden" id="loginView">
+        <header class="z-portal-topbar">
+            <div class="z-portal-topbar-inner">
+                <button class="z-back-pill" id="loginBackToIntroBtn" type="button">← Back to Intro</button>
+                <div class="z-portal-brand">
+                    <span class="z-ad-pill">AD</span>
+                    <span class="z-portal-brand-text">annadhara <small>अन्नधारा</small></span>
+                </div>
+            </div>
+        </header>
+
+        <main class="z-login-stage">
+            <div class="z-login-shell">
+                <aside class="z-login-showcase" aria-hidden="true">
+                    <div class="z-login-photo-card">
+                        <img src="/assets/hero-community.jpg" alt="">
+                        <div class="z-login-photo-overlay">
+                            <span class="z-kicker-pill">KARNATAKA FOOD RESCUE</span>
+                            <h2>No plate wasted.<br>No child left hungry.</h2>
+                            <p>Verified kitchens post surplus meals in 30 seconds. Dispatch routes them to the nearest verified Ashrama with 4-digit PIN handover.</p>
+                            <div class="z-login-trust-pills">
+                                <span>✓ Verified Partners</span>
+                                <span>✓ Live Sync</span>
+                                <span>✓ 4-Digit PIN</span>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+
+                <section class="z-login-card" aria-label="AnnaDhara portal sign in">
+                    <div class="z-login-header">
+                        <span class="z-kicker-pill">PORTAL ACCESS</span>
+                        <h1>Welcome to AnnaDhara</h1>
+                        <p>Choose your role to continue to your workspace.</p>
+                    </div>
+
+                    <div class="z-role-tabs" role="tablist" aria-label="Choose login portal">
+                        <button class="z-role-tab active" id="tabDispatchLogin" data-login-role="DISPATCH_MANAGER" type="button">
+                            <span class="z-role-tab-icon" aria-hidden="true">🛡️</span>
+                            <span>
+                                <strong>Dispatch Manager</strong>
+                                <small>Approvals, queue &amp; Ashramas</small>
+                            </span>
+                        </button>
+                        <button class="z-role-tab" id="tabDonorLogin" data-login-role="DONOR" type="button">
+                            <span class="z-role-tab-icon" aria-hidden="true">🍲</span>
+                            <span>
+                                <strong>Food Donor</strong>
+                                <small>Post food &amp; track PINs</small>
+                            </span>
+                        </button>
+                    </div>
+
+                    <form id="loginForm" class="z-form">
+                        <div class="z-field">
+                            <label for="loginUsernameInput">Email / Username</label>
+                            <input id="loginUsernameInput" type="text" required autocomplete="username" placeholder="dispatch@annadhara.org">
+                        </div>
+                        <div class="z-field">
+                            <label for="loginPasswordInput">Password</label>
+                            <input id="loginPasswordInput" type="password" required autocomplete="current-password" placeholder="Enter password">
+                        </div>
+
+                        <div class="z-demo-box" id="demoCredsBox">
+                            <div>
+                                <small>DEMO ACCOUNT</small>
+                                <strong id="demoCredsPreview">dispatch@annadhara.org / dispatch123</strong>
+                            </div>
+                            <button class="z-btn-outline" id="fillDemoCredsBtn" type="button">Use Demo</button>
+                        </div>
+
+                        <div class="z-form-error" id="loginError" role="alert" hidden></div>
+                        <button class="z-btn-primary z-btn-full" id="loginSubmitBtn" type="submit">Sign In to Dispatch Portal →</button>
+                    </form>
+
+                    <div class="z-register-switch" id="donorRegisterSwitch" hidden>
+                        <span>New mess, kitchen, or event organizer?</span>
+                        <button class="z-text-action" id="toggleDonorRegisterBtn" type="button">Register Donor Account →</button>
+                    </div>
+
+                    <form id="donorRegisterForm" class="z-form hidden">
+                        <div class="z-form-subhead">
+                            <strong>Register Food Donor Kitchen</strong>
+                            <small>Your details go straight to the Dispatch Manager for quick approval.</small>
+                        </div>
+                        <div class="z-field-grid-2">
+                            <div class="z-field">
+                                <label for="regDonorOrgInput">Kitchen / Venue Name *</label>
+                                <input id="regDonorOrgInput" type="text" required placeholder="e.g. Sri Annapoorna Mess">
+                            </div>
+                            <div class="z-field">
+                                <label for="regDonorLicenseInput">FSSAI / Reg. ID *</label>
+                                <input id="regDonorLicenseInput" type="text" required placeholder="FSSAI-112233...">
+                            </div>
+                        </div>
+                        <div class="z-field-grid-2">
+                            <div class="z-field">
+                                <label for="regDonorPersonInput">Contact Person *</label>
+                                <input id="regDonorPersonInput" type="text" required placeholder="Your full name">
+                            </div>
+                            <div class="z-field">
+                                <label for="regDonorPhoneInput">Phone Number *</label>
+                                <input id="regDonorPhoneInput" type="text" required placeholder="+91 98...">
+                            </div>
+                        </div>
+                        <div class="z-field-grid-2">
+                            <div class="z-field">
+                                <label for="regDonorAreaSelect">Bengaluru Area *</label>
+                                <select id="regDonorAreaSelect">
+                                    <option value="12.9592,77.5110">Nagarbhavi (West Bengaluru)</option>
+                                    <option value="12.9765,77.5038">Annapurneshwari Nagar</option>
+                                    <option value="12.9708,77.5332">Vijayanagar</option>
+                                    <option value="12.9845,77.4838">Anjana Nagar / Vishwaneedam</option>
+                                    <option value="12.9982,77.5530">Rajajinagar</option>
+                                    <option value="12.9352,77.6245">Koramangala</option>
+                                    <option value="12.9716,77.5946">Central Bengaluru</option>
+                                    <option value="custom">Custom Coordinates</option>
+                                </select>
+                            </div>
+                            <div class="z-field">
+                                <label for="regDonorAddressInput">Full Pickup Address *</label>
+                                <input id="regDonorAddressInput" type="text" required placeholder="Street, landmark, locality">
+                            </div>
+                        </div>
+                        <div class="z-field-grid-2 hidden" id="regCustomCoordsRow">
+                            <div class="z-field">
+                                <label for="regDonorLatInput">Latitude</label>
+                                <input id="regDonorLatInput" type="number" step="0.0001" value="12.9592">
+                            </div>
+                            <div class="z-field">
+                                <label for="regDonorLonInput">Longitude</label>
+                                <input id="regDonorLonInput" type="number" step="0.0001" value="77.5110">
+                            </div>
+                        </div>
+                        <div class="z-field-grid-2">
+                            <div class="z-field">
+                                <label for="regDonorEmailInput">Login Email *</label>
+                                <input id="regDonorEmailInput" type="email" required placeholder="kitchen@example.org">
+                            </div>
+                            <div class="z-field">
+                                <label for="regDonorPasswordInput">Password *</label>
+                                <input id="regDonorPasswordInput" type="password" required minlength="4" placeholder="Create password">
+                            </div>
+                        </div>
+                        <div class="z-form-error" id="donorRegisterError" role="alert" hidden></div>
+                        <div class="z-form-actions">
+                            <button class="z-btn-outline" id="cancelDonorRegisterBtn" type="button">Back to Sign In</button>
+                            <button class="z-btn-primary" id="submitDonorRegisterBtn" type="submit">Create &amp; Request Approval →</button>
+                        </div>
+                    </form>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Clean Zomato-Styled Workspace Shell (No Complicated Sidebar) -->
+    <div class="app-shell is-hidden" id="appShell">
+        <header class="z-app-header">
+            <div class="z-app-header-inner">
+                <div class="z-header-left">
+                    <button class="z-mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+                    </button>
+                    <button class="z-brand-link" id="brandHomeBtn" type="button">
+                        <span class="z-ad-pill">AD</span>
+                        <span class="z-brand-word">annadhara</span>
+                    </button>
+                    <button class="z-back-pill" id="backToLandingBtn" type="button" title="Return to intro page">← Intro</button>
+                </div>
+
+                <nav class="z-app-nav" id="primaryNav" aria-label="Portal navigation">
+                    <!-- Dispatch Manager Tabs -->
+                    <button class="z-nav-pill active dispatch-only" type="button" data-view="overview">Overview</button>
+                    <button class="z-nav-pill dispatch-only" type="button" data-view="approvals">
+                        Approvals <span class="z-pill-badge z-badge-alert" id="navPendingCount">0</span>
+                    </button>
+                    <button class="z-nav-pill dispatch-only" type="button" data-view="donations">
+                        Rescue Queue <span class="z-pill-badge" id="navDonationCount">0</span>
+                    </button>
+                    <button class="z-nav-pill dispatch-only" type="button" data-view="network">
+                        Partners <span class="z-pill-badge" id="navVerifiedCount">0</span>
+                    </button>
+
+                    <!-- Food Donor Tabs -->
+                    <button class="z-nav-pill donor-only hidden" type="button" data-view="donor-post">Donate Food</button>
+                    <button class="z-nav-pill donor-only hidden" type="button" data-view="donor-batches">
+                        My Donations <span class="z-pill-badge" id="navDonorBatchCount">0</span>
+                    </button>
+                    <button class="z-nav-pill donor-only hidden" type="button" data-view="donor-profile">Kitchen Profile</button>
+                </nav>
+
+                <div class="z-header-right">
+                    <div class="z-sync-pill" id="aiStatusPill" title="Live sync & spoilage triage status">
+                        <span class="z-sync-dot"></span>
+                        <span id="aiStatusText">Live Sync</span>
+                    </div>
+                    <div class="z-user-chip">
+                        <span class="z-user-avatar" id="sidebarAvatar" aria-hidden="true">DM</span>
+                        <div class="z-user-meta">
+                            <strong id="sidebarUserName">AnnaDhara</strong>
+                            <span id="sidebarUserOrg">Operations</span>
+                        </div>
+                    </div>
+                    <button class="z-btn-outline z-btn-sm" id="topbarLogoutBtn" type="button">Sign Out</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="z-mobile-nav-drawer" id="mobileNavDrawer" hidden>
+            <nav class="z-mobile-nav-list">
+                <button class="z-nav-pill active dispatch-only" type="button" data-view="overview">Overview</button>
+                <button class="z-nav-pill dispatch-only" type="button" data-view="approvals">
+                    Approvals <span class="z-pill-badge z-badge-alert" id="mobilePendingCount">0</span>
+                </button>
+                <button class="z-nav-pill dispatch-only" type="button" data-view="donations">Rescue Queue</button>
+                <button class="z-nav-pill dispatch-only" type="button" data-view="network">Partners</button>
+                <button class="z-nav-pill donor-only hidden" type="button" data-view="donor-post">Donate Food</button>
+                <button class="z-nav-pill donor-only hidden" type="button" data-view="donor-batches">My Donations</button>
+                <button class="z-nav-pill donor-only hidden" type="button" data-view="donor-profile">Kitchen Profile</button>
+            </nav>
+        </div>
+
+        <main class="z-workspace-main">
+            <div class="z-workspace-container">
+                <!-- MANAGER VIEW 1: OVERVIEW -->
+                <section class="view-panel active" id="view-overview" data-view-panel="overview">
+                    <div class="z-hero-banner">
+                        <div class="z-hero-banner-copy">
+                            <span class="z-kicker-pill">DISPATCH CONTROL · LIVE SYNC</span>
+                            <h1>Surplus food dispatch, made simple.</h1>
+                            <p>Approve donor kitchens, assign verified Ashramas on a first-come-first-serve basis, and confirm every handover with a 4-digit PIN.</p>
+                            <div class="z-hero-banner-actions">
+                                <button class="z-btn-primary" id="goToQueueBtn" type="button">Open Rescue Queue →</button>
+                                <button class="z-btn-outline" id="heroSeeApprovalsBtn" type="button">Review Approvals →</button>
+                            </div>
+                        </div>
+                        <div class="z-hero-banner-card">
+                            <span class="z-mini-label">NETWORK HEALTH</span>
+                            <strong id="overviewVerifiedSummary">0 Verified Partners</strong>
+                            <small id="settingsAiStatus">Checking triage service…</small>
+                            <span class="z-status-chip" id="settingsAiBadge">LIVE</span>
+                        </div>
+                    </div>
+
+                    <section class="z-metrics-row" aria-label="Live platform impact">
+                        <article class="z-metric-card z-metric-highlight">
+                            <div class="z-metric-head"><span>MEALS RESCUED</span><span class="z-metric-ico">🍽️</span></div>
+                            <div class="z-metric-num" id="totalMealsRescued" data-count="0">0</div>
+                            <div class="z-metric-sub">Verified PIN handovers</div>
+                        </article>
+                        <article class="z-metric-card">
+                            <div class="z-metric-head"><span>CO₂ PREVENTED</span><span class="z-metric-ico">🌿</span></div>
+                            <div class="z-metric-num"><span id="totalCo2Prevented">0.0</span><small> kg</small></div>
+                            <div class="z-metric-sub">Food waste avoided</div>
+                        </article>
+                        <article class="z-metric-card">
+                            <div class="z-metric-head"><span>ACTIVE QUEUE</span><span class="z-metric-ico">⏱️</span></div>
+                            <div class="z-metric-num" id="activeDonations" data-count="0">0</div>
+                            <div class="z-metric-sub">Waiting or claimed now</div>
+                        </article>
+                        <article class="z-metric-card z-metric-clickable" id="pendingApprovalsCardBtn" role="button" tabindex="0">
+                            <div class="z-metric-head"><span>PENDING APPROVALS</span><span class="z-metric-ico">✅</span></div>
+                            <div class="z-metric-num" id="pendingApprovalsMetric" data-count="0">0</div>
+                            <div class="z-metric-sub">Click to review accounts →</div>
+                        </article>
+                    </section>
+
+                    <!-- Pending Approvals Quick Action Panel -->
+                    <section class="z-section-card" id="overviewApprovalsSection">
+                        <div class="z-section-head">
+                            <div>
+                                <span class="z-kicker-pill">ACCOUNT APPROVALS</span>
+                                <h2>Pending Donor &amp; Ashrama Approvals</h2>
+                            </div>
+                            <button class="z-btn-outline z-btn-sm" id="overviewSeeApprovalsBtn" type="button">Open Approvals →</button>
+                        </div>
+                        <div class="z-approval-strip" id="overviewApprovalsList"></div>
+                    </section>
+
+                    <!-- Earliest Waiting Batches -->
+                    <section class="z-section-card">
+                        <div class="z-section-head">
+                            <div>
+                                <span class="z-kicker-pill">FIRST-COME-FIRST-SERVE</span>
+                                <h2>Earliest food batches waiting in queue</h2>
+                            </div>
+                            <button class="z-btn-outline z-btn-sm" id="overviewSeeAllBtn" type="button">Manage All Batches →</button>
+                        </div>
+                        <div class="z-overview-list" id="overviewQueueList"></div>
+                    </section>
+                </section>
+
+                <!-- MANAGER VIEW 2: APPROVALS CENTER -->
+                <section class="view-panel" id="view-approvals" data-view-panel="approvals" hidden>
+                    <div class="z-page-head">
+                        <div>
+                            <span class="z-kicker-pill">VERIFICATION WORKFLOW</span>
+                            <h1>Donor &amp; Ashrama Approvals</h1>
+                            <p>Review details filled by new Donor accounts, approve them to unlock food donations, or decline with a reason.</p>
+                        </div>
+                        <button class="z-btn-outline" id="approvalsRefreshBtn" type="button">↻ Refresh</button>
+                    </div>
+
+                    <div class="z-section-card">
+                        <div class="z-section-head">
+                            <div>
+                                <h2>Awaiting Approval (<span id="approvalsPendingTitleCount">0</span>)</h2>
+                                <p class="z-muted-sub">Newly registered or resubmitted accounts appear here automatically.</p>
+                            </div>
+                        </div>
+                        <div class="z-partner-grid" id="pendingApprovalsGrid"></div>
+                    </div>
+
+                    <div class="z-section-card">
+                        <div class="z-section-head">
+                            <div>
+                                <h2>Approved &amp; Declined History</h2>
+                                <p class="z-muted-sub">All verified and declined accounts across the network.</p>
+                            </div>
+                        </div>
+                        <div class="z-partner-grid" id="reviewedApprovalsGrid"></div>
+                    </div>
+                </section>
+
+                <!-- MANAGER VIEW 3: RESCUE QUEUE -->
+                <section class="view-panel" id="view-donations" data-view-panel="donations" hidden>
+                    <div class="z-page-head">
+                        <div>
+                            <span class="z-kicker-pill">LIVE FOOD DISPATCH</span>
+                            <h1>Surplus Food Rescue Queue</h1>
+                            <p>Everything posted by Donor accounts appears here immediately. Assign an Ashrama and verify handover PINs.</p>
+                        </div>
+                        <button class="z-btn-outline" id="refreshBtn" type="button">↻ Refresh</button>
+                    </div>
+
+                    <div class="z-toolbar">
+                        <div class="z-filter-pills" role="group" aria-label="Filter donation batches">
+                            <button class="filter-tab active" data-filter="ALL" type="button" aria-pressed="true">All <span id="countAll">0</span></button>
+                            <button class="filter-tab" data-filter="AVAILABLE" type="button" aria-pressed="false">Available <span id="countAvailable">0</span></button>
+                            <button class="filter-tab" data-filter="CLAIMED" type="button" aria-pressed="false">Claimed <span id="countClaimed">0</span></button>
+                            <button class="filter-tab" data-filter="COLLECTED" type="button" aria-pressed="false">Collected <span id="countCollected">0</span></button>
+                        </div>
+
+                        <div class="z-toolbar-controls">
+                            <label class="z-inline-select">
+                                <span>Sort</span>
+                                <select id="priorityModeSelect">
+                                    <option value="FCFS">First-Come-First-Serve</option>
+                                    <option value="LOCATION">Nearest to Ashrama</option>
+                                </select>
+                            </label>
+                            <label class="z-inline-select">
+                                <span>Ashrama</span>
+                                <select id="viewerNgoSelect">
+                                    <option value="">All locations</option>
+                                </select>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="z-food-grid" id="donationFeed" aria-live="polite"></div>
+                </section>
+
+                <!-- MANAGER VIEW 4: PARTNERS DIRECTORY -->
+                <section class="view-panel" id="view-network" data-view-panel="network" hidden>
+                    <div class="z-page-head">
+                        <div>
+                            <span class="z-kicker-pill">VERIFIED DIRECTORY</span>
+                            <h1>Ashramas, NGOs &amp; Food Donors</h1>
+                            <p>Add new Ashramas or donor kitchens, edit contact info, and manage verification status.</p>
+                        </div>
+                        <button class="z-btn-primary" id="openRegisterOrgBtn" type="button">+ Add Partner</button>
+                    </div>
+
+                    <div class="z-toolbar">
+                        <div class="z-filter-pills account-filters" role="group" aria-label="Filter accounts">
+                            <button class="account-filter-tab active" data-org-filter="ALL" type="button">All Partners</button>
+                            <button class="account-filter-tab" data-org-filter="NGO" type="button">Ashramas / NGOs</button>
+                            <button class="account-filter-tab" data-org-filter="DONOR" type="button">Food Donors</button>
+                            <button class="account-filter-tab" data-org-filter="PENDING" type="button">Pending</button>
+                            <button class="account-filter-tab" data-org-filter="REJECTED" type="button">Declined</button>
+                        </div>
+                        <div class="z-search-pill">
+                            <input id="contactSearchInput" type="search" placeholder="Search kitchen, phone, area...">
+                        </div>
+                    </div>
+
+                    <div class="z-partner-grid" id="accountsGrid"></div>
+                </section>
+
+                <!-- DONOR VIEW 1: DONATE FOOD -->
+                <section class="view-panel" id="view-donor-post" data-view-panel="donor-post" hidden>
+                    <div class="z-page-head">
+                        <div>
+                            <span class="z-kicker-pill">FOOD DONOR PORTAL</span>
+                            <h1>Donate Surplus Food</h1>
+                            <p>Whatever you fill here is instantly updated on the Dispatch Manager’s Rescue Queue.</p>
+                        </div>
+                        <button class="z-btn-outline" id="donorGoToBatchesBtn" type="button">View My Donations →</button>
+                    </div>
+
+                    <div class="z-status-banner" id="donorVerificationBanner"></div>
+
+                    <div class="z-form-card">
+                        <div class="z-quick-chips" aria-label="Quick meal suggestions">
+                            <span>Quick fill:</span>
+                            <button class="z-chip-btn" type="button" data-quick-food="Steamed Rice, Sambar &amp; Vegetable Palya" data-quick-cat="COOKED_MEAL">Rice &amp; Sambar</button>
+                            <button class="z-chip-btn" type="button" data-quick-food="Idli, Medu Vada &amp; Chutney Trays" data-quick-cat="COOKED_MEAL">Idli &amp; Vada</button>
+                            <button class="z-chip-btn" type="button" data-quick-food="Chapati, Dal Tadka &amp; Paneer Curry" data-quick-cat="COOKED_MEAL">Chapati &amp; Curry</button>
+                            <button class="z-chip-btn" type="button" data-quick-food="Fresh Bread Loaves, Buns &amp; Puffs" data-quick-cat="BAKERY">Bakery Items</button>
+                        </div>
+
+                        <form id="donorUploadForm" class="z-form">
+                            <div class="z-field">
+                                <label for="donorPortalFoodInput">What food is left over? *</label>
+                                <input id="donorPortalFoodInput" type="text" required maxlength="255" placeholder="e.g. Steamed rice, sambar, curd rice &amp; palya">
+                            </div>
+                            <div class="z-field-grid-2">
+                                <div class="z-field">
+                                    <label for="donorPortalCategorySelect">Food category</label>
+                                    <select id="donorPortalCategorySelect" required>
+                                        <option value="COOKED_MEAL">Cooked meal</option>
+                                        <option value="BAKERY">Bakery &amp; breads</option>
+                                        <option value="PRODUCE">Fresh produce</option>
+                                        <option value="PACKAGED">Packaged food</option>
+                                    </select>
+                                </div>
+                                <div class="z-field">
+                                    <label for="donorPortalStorageSelect">Storage condition</label>
+                                    <select id="donorPortalStorageSelect" required>
+                                        <option value="ROOM_TEMP">Room temperature</option>
+                                        <option value="HOT_HELD">Hot held (&gt;60°C)</option>
+                                        <option value="REFRIGERATED">Refrigerated (≤5°C)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="z-field-grid-2">
+                                <div class="z-field">
+                                    <label for="donorPortalServingsInput">Estimated servings *</label>
+                                    <input id="donorPortalServingsInput" type="number" min="1" max="50000" value="60" required>
+                                </div>
+                                <div class="z-field">
+                                    <label for="donorPortalPreparedInput">Prepared how many minutes ago? *</label>
+                                    <input id="donorPortalPreparedInput" type="number" min="0" max="10080" value="45" required>
+                                </div>
+                            </div>
+                            <div class="z-field-grid-2">
+                                <div class="z-field">
+                                    <label for="donorPortalAddressInput">Pickup address *</label>
+                                    <input id="donorPortalAddressInput" type="text" required maxlength="255" placeholder="Kitchen / event pickup address">
+                                </div>
+                                <div class="z-field">
+                                    <label for="donorPortalPhoneInput">Pickup contact phone *</label>
+                                    <input id="donorPortalPhoneInput" type="text" required maxlength="32" placeholder="+91 98...">
+                                </div>
+                            </div>
+                            <div class="z-field">
+                                <label for="donorPortalNotesInput">Pickup &amp; packaging notes <small>(shown to Manager &amp; Ashrama)</small></label>
+                                <input id="donorPortalNotesInput" type="text" maxlength="255" placeholder="e.g. Packed in 4 steel containers, ask for Ramesh at Gate 2">
+                            </div>
+
+                            <div class="z-form-error" id="donorPortalError" role="alert" hidden></div>
+                            <div class="z-success-card hidden" id="donorPortalSuccess" aria-live="polite"></div>
+                            <div class="z-form-actions">
+                                <button class="z-btn-primary" id="donorPortalSubmitBtn" type="submit">Upload Surplus Food →</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- DONOR VIEW 2: MY DONATIONS -->
+                <section class="view-panel" id="view-donor-batches" data-view-panel="donor-batches" hidden>
+                    <div class="z-page-head">
+                        <div>
+                            <span class="z-kicker-pill">LIVE TRACKING</span>
+                            <h1>My Food Donations &amp; Handover PINs</h1>
+                            <p>Live updates from the Dispatch Manager. Share the 4-digit PIN when the Ashrama volunteer arrives.</p>
+                        </div>
+                        <button class="z-btn-primary" id="donorGoToUploadBtn" type="button">+ Donate Food</button>
+                    </div>
+                    <div class="z-food-grid" id="donorBatchesFeed"></div>
+                </section>
+
+                <!-- DONOR VIEW 3: KITCHEN PROFILE -->
+                <section class="view-panel" id="view-donor-profile" data-view-panel="donor-profile" hidden>
+                    <div class="z-page-head">
+                        <div>
+                            <span class="z-kicker-pill">ACCOUNT SETTINGS</span>
+                            <h1>Kitchen Profile &amp; Approval Details</h1>
+                            <p>Update your kitchen, contact, or address details. Any changes sync straight to the Dispatch Manager.</p>
+                        </div>
+                    </div>
+
+                    <div class="z-status-banner" id="donorProfileBanner"></div>
+
+                    <div class="z-form-card">
+                        <form id="donorProfileForm" class="z-form">
+                            <div class="z-field-grid-2">
+                                <div class="z-field">
+                                    <label for="profileOrgInput">Kitchen / Venue Name *</label>
+                                    <input id="profileOrgInput" type="text" required maxlength="160">
+                                </div>
+                                <div class="z-field">
+                                    <label for="profileLicenseInput">FSSAI / Registration ID *</label>
+                                    <input id="profileLicenseInput" type="text" required maxlength="80">
+                                </div>
+                            </div>
+                            <div class="z-field-grid-2">
+                                <div class="z-field">
+                                    <label for="profilePersonInput">Contact Person *</label>
+                                    <input id="profilePersonInput" type="text" required maxlength="120">
+                                </div>
+                                <div class="z-field">
+                                    <label for="profilePhoneInput">Phone Number *</label>
+                                    <input id="profilePhoneInput" type="text" required maxlength="32">
+                                </div>
+                            </div>
+                            <div class="z-field">
+                                <label for="profileAddressInput">Pickup Address / Locality *</label>
+                                <input id="profileAddressInput" type="text" required maxlength="255">
+                            </div>
+                            <div class="z-field-grid-2">
+                                <div class="z-field">
+                                    <label for="profileLatInput">Latitude</label>
+                                    <input id="profileLatInput" type="number" step="0.0001" required>
+                                </div>
+                                <div class="z-field">
+                                    <label for="profileLonInput">Longitude</label>
+                                    <input id="profileLonInput" type="number" step="0.0001" required>
+                                </div>
+                            </div>
+                            <div class="z-form-error" id="donorProfileError" role="alert" hidden></div>
+                            <div class="z-success-card hidden" id="donorProfileSuccess" aria-live="polite"></div>
+                            <div class="z-form-actions">
+                                <button class="z-btn-primary" id="saveDonorProfileBtn" type="submit">Save Changes to Manager →</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal: Manager Post Surplus Food -->
+    <div class="modal-backdrop hidden" id="logModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <section class="modal-card z-modal-card" aria-describedby="modalDescription">
+            <div class="modal-header">
+                <div>
+                    <span class="z-kicker-pill">VERIFIED DONOR SUBMISSION</span>
+                    <h2 id="modalTitle">Post surplus food</h2>
+                    <p id="modalDescription">Select a verified donor account and enter the batch details.</p>
+                </div>
+                <button class="modal-close" id="closeLogModalBtn" type="button" aria-label="Close dialog">×</button>
+            </div>
+            <form id="logDonationForm" class="z-form">
+                <div class="z-field">
+                    <label for="donorPresetSelect">Select verified donor *</label>
+                    <select id="donorPresetSelect"><option value="">Choose a verified donor account</option></select>
+                </div>
+                <div class="z-field-grid-2">
+                    <div class="z-field"><label for="donorNameInput">Donor name *</label><input id="donorNameInput" type="text" required maxlength="160" placeholder="Verified donor name"></div>
+                    <div class="z-field"><label for="donorAddressInput">Area / address</label><input id="donorAddressInput" type="text" maxlength="255" placeholder="Locality, Bengaluru"></div>
+                </div>
+                <div class="z-field"><label for="foodDescInput">Food description *</label><input id="foodDescInput" type="text" required maxlength="255" placeholder="e.g. Steamed rice, sambar &amp; vegetable palya"></div>
+                <div class="z-field-grid-2">
+                    <div class="z-field"><label for="foodCategorySelect">Food category</label><select id="foodCategorySelect" required><option value="COOKED_MEAL">Cooked meal</option><option value="BAKERY">Bakery &amp; breads</option><option value="PRODUCE">Fresh produce</option><option value="PACKAGED">Packaged food</option></select></div>
+                    <div class="z-field"><label for="storageSelect">Storage condition</label><select id="storageSelect" required><option value="ROOM_TEMP">Room temperature</option><option value="HOT_HELD">Hot held (&gt;60°C)</option><option value="REFRIGERATED">Refrigerated (≤5°C)</option></select></div>
+                </div>
+                <div class="z-field-grid-2">
+                    <div class="z-field"><label for="servingsInput">Servings available</label><input id="servingsInput" type="number" min="1" max="50000" value="80" required></div>
+                    <div class="z-field"><label for="preparedAgoInput">Prepared minutes ago</label><input id="preparedAgoInput" type="number" min="0" max="10080" value="60" required></div>
+                </div>
+                <details class="location-details">
+                    <summary>Pickup coordinates <span>Used for nearest Ashrama matching</span></summary>
+                    <div class="z-field-grid-2">
+                        <div class="z-field"><label for="donorLatInput">Latitude</label><input id="donorLatInput" type="number" min="-90" max="90" step="0.0001" value="12.9614" required></div>
+                        <div class="z-field"><label for="donorLonInput">Longitude</label><input id="donorLonInput" type="number" min="-180" max="180" step="0.0001" value="77.5142" required></div>
+                    </div>
+                </details>
+                <div class="z-form-error" id="formError" role="alert" hidden></div>
+                <div class="triage-progress" id="triageProgress" aria-live="polite" hidden>
+                    <span><strong>Analyzing freshness &amp; nearby Ashramas…</strong></span>
+                </div>
+                <div class="z-success-card hidden" id="triageResult" aria-live="polite"></div>
+                <div class="z-form-actions" id="modalActions">
+                    <button class="z-btn-outline" id="cancelLogModalBtn" type="button">Cancel</button>
+                    <button class="z-btn-primary" id="submitLogBtn" type="submit">Post Surplus Batch</button>
+                </div>
+                <div class="z-form-actions hidden" id="resultActions"><button class="z-btn-primary" id="doneLogModalBtn" type="button">Done →</button></div>
+            </form>
+        </section>
+    </div>
+
+    <!-- Modal: Add / Edit Partner -->
+    <div class="modal-backdrop hidden" id="registerOrgBackdrop" role="dialog" aria-modal="true" aria-labelledby="registerOrgTitle">
+        <section class="modal-card z-modal-card">
+            <div class="modal-header">
+                <div>
+                    <span class="z-kicker-pill">PARTNER DIRECTORY</span>
+                    <h2 id="registerOrgTitle">Add Ashrama or Donor Contact</h2>
+                    <p>Manage Ashrama, NGO, and Donor contact details and verification status.</p>
+                </div>
+                <button class="modal-close" id="closeRegisterOrgBtn" type="button" aria-label="Close dialog">×</button>
+            </div>
+            <form id="registerOrgForm" class="z-form">
+                <input id="orgEditIdInput" type="hidden" value="">
+                <div class="z-field-grid-2">
+                    <div class="z-field"><label for="orgRoleSelect">Account Role</label><select id="orgRoleSelect" required><option value="NGO">Ashrama / NGO / Shelter</option><option value="DONOR">Food Donor / Kitchen</option></select></div>
+                    <div class="z-field"><label for="orgLicenseInput">FSSAI / Ashrama Reg. No. *</label><input id="orgLicenseInput" type="text" required placeholder="e.g. NGO-KA-BLR-2026-0091"></div>
+                </div>
+                <div class="z-field"><label for="orgNameInput">Organization / Ashrama Name *</label><input id="orgNameInput" type="text" required placeholder="e.g. Sri Sharadha Ashrama"></div>
+                <div class="z-field-grid-3">
+                    <div class="z-field"><label for="orgContactPersonInput">Contact Person *</label><input id="orgContactPersonInput" type="text" required placeholder="Coordinator name"></div>
+                    <div class="z-field"><label for="orgContactPhoneInput">Phone Number *</label><input id="orgContactPhoneInput" type="text" required placeholder="+91 98..."></div>
+                    <div class="z-field"><label for="orgEmailInput">Email</label><input id="orgEmailInput" type="email" placeholder="contact@ashrama.org"></div>
+                </div>
+                <div class="z-field"><label for="orgAddressInput">Address / Locality *</label><input id="orgAddressInput" type="text" required placeholder="e.g. Nagarbhavi, Bengaluru"></div>
+                <div class="z-field-grid-3">
+                    <div class="z-field"><label for="orgCapacityInput">Ashrama Capacity</label><input id="orgCapacityInput" type="number" min="0" value="150"></div>
+                    <div class="z-field"><label for="orgLatInput">Latitude *</label><input id="orgLatInput" type="number" step="0.0001" value="12.9710" required></div>
+                    <div class="z-field"><label for="orgLonInput">Longitude *</label><input id="orgLonInput" type="number" step="0.0001" value="77.5110" required></div>
+                </div>
+                <label class="checkbox-row">
+                    <input id="orgVerifiedCheck" type="checkbox" checked>
+                    <span>Mark account as Verified immediately</span>
+                </label>
+                <div class="z-form-error" id="registerOrgError" role="alert" hidden></div>
+                <div class="z-form-actions">
+                    <button class="z-btn-outline" id="cancelRegisterOrgBtn" type="button">Cancel</button>
+                    <button class="z-btn-primary" id="submitRegisterOrgBtn" type="submit">Save Contact</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- Modal: Verify 4-Digit Pickup PIN -->
+    <div class="modal-backdrop hidden" id="pinModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="pinModalTitle">
+        <section class="modal-card z-modal-card pin-modal-card">
+            <div class="modal-header">
+                <div>
+                    <span class="z-kicker-pill">HANDOVER VERIFICATION</span>
+                    <h2 id="pinModalTitle">Verify pickup PIN</h2>
+                    <p id="pinModalDescription">Enter the four-digit PIN shared by the donor to confirm collection.</p>
+                </div>
+                <button class="modal-close" id="closePinModalBtn" type="button" aria-label="Close dialog">×</button>
+            </div>
+            <form id="pinVerifyForm">
+                <div class="pin-food-summary" id="pinFoodSummary"></div>
+                <div class="pin-entry" aria-label="Four digit pickup PIN">
+                    <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 1" autocomplete="one-time-code" required>
+                    <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 2" required>
+                    <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 3" required>
+                    <input class="pin-digit" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="PIN digit 4" required>
+                </div>
+                <div class="pin-error" id="pinError" role="alert" hidden></div>
+                <div class="pin-success hidden" id="pinSuccess" aria-live="polite"><span>✓</span><strong>Pickup verified!</strong><small>This donation has been marked as collected.</small></div>
+                <div class="z-form-actions">
+                    <button class="z-btn-outline" id="cancelPinBtn" type="button">Not yet</button>
+                    <button class="z-btn-primary" id="verifyPinBtn" type="submit">Verify &amp; Collect →</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <!-- Modal: Decline Account Approval -->
+    <div class="modal-backdrop hidden" id="rejectModalBackdrop" role="dialog" aria-modal="true" aria-labelledby="rejectModalTitle">
+        <section class="modal-card z-modal-card pin-modal-card">
+            <div class="modal-header">
+                <div>
+                    <span class="z-kicker-pill">APPROVAL REVIEW</span>
+                    <h2 id="rejectModalTitle">Decline Account</h2>
+                    <p id="rejectModalDesc">Provide a short reason so the donor can fix and resubmit their details.</p>
+                </div>
+                <button class="modal-close" id="closeRejectModalBtn" type="button" aria-label="Close dialog">×</button>
+            </div>
+            <form id="rejectOrgForm" class="z-form">
+                <input id="rejectOrgIdInput" type="hidden" value="">
+                <div class="z-field">
+                    <label for="rejectReasonInput">Reason (optional)</label>
+                    <input id="rejectReasonInput" type="text" maxlength="255" placeholder="e.g. Please provide a valid FSSAI registration number">
+                </div>
+                <div class="z-form-actions">
+                    <button class="z-btn-outline" id="cancelRejectBtn" type="button">Cancel</button>
+                    <button class="z-btn-danger" id="confirmRejectBtn" type="submit">Decline Account</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+    <script src="/app.js"></script>
+</body>
+</html>
